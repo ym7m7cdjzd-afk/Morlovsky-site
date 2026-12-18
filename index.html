@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MORLOVSKY — Private Wealth & Investment House</title>
+  <title>MORLOVSKY — Capital & Ventures</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --velvet-dark: #06140f;
-      --velvet-main: #0a2118;
-      --velvet-card: #0d291f;
-      --paper-cream: #efe9db;
-      --paper-muted: #a6a092;
-      --gold-watch: #c5a059;
-      --gold-bright: #e0c180;
-      --border-gold: rgba(197, 160, 89, 0.28);
-      --border-subtle: rgba(239, 233, 219, 0.1);
+      --bg-void: #040608;
+      --bg-panel: #0a0e13;
+      --bg-panel-hover: #0f151c;
+      --mint: #28d79b;
+      --mint-glow: rgba(40, 215, 155, 0.22);
+      --text-primary: #f2f5f8;
+      --text-secondary: #8896a6;
+      --border-grid: rgba(255, 255, 255, 0.08);
+      --border-mint: rgba(40, 215, 155, 0.45);
     }
 
     * {
@@ -28,48 +28,42 @@
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--velvet-dark);
-      color: var(--paper-cream);
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 300;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
     }
 
     body {
+      background-color: var(--bg-void);
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      line-height: 1.6;
       overflow-x: hidden;
-      line-height: 1.75;
-      background:
-        radial-gradient(circle at 50% 0%, #113528 0%, var(--velvet-main) 45%, var(--velvet-dark) 100%);
-      position: relative;
     }
 
-    /* Эффект дорогой банкнотной бумаги и бархата */
+    /* Верхнее радиальное свечение */
     body::before {
       content: "";
       position: fixed;
-      inset: 0;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(40, 215, 155, 0.09) 0%, transparent 70%);
       pointer-events: none;
-      z-index: 999;
-      opacity: 0.035;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      z-index: 0;
     }
 
-    h1, h2, h3, .serif {
-      font-family: 'Cinzel', 'Cormorant Garamond', serif;
-      font-weight: 500;
-      letter-spacing: 0.06em;
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
     }
 
-    .editorial {
-      font-family: 'Cormorant Garamond', serif;
-    }
-
-    .kicker {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.34em;
-      color: var(--gold-watch);
-      display: block;
-      margin-bottom: 1.3rem;
+    h1, h2, h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.02em;
     }
 
     /* Header */
@@ -77,499 +71,444 @@
       position: fixed;
       top: 0;
       width: 100%;
-      padding: 1.5rem 6%;
+      padding: 1.2rem 6%;
       display: flex;
       justify-content: space-between;
       align-items: center;
       z-index: 100;
-      background: rgba(6, 20, 15, 0.88);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-gold);
+      background: rgba(4, 6, 8, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-grid);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
+    .brand-lockup {
+      display: inline-flex;
+      flex-direction: column;
       text-decoration: none;
-      color: var(--paper-cream);
+      position: relative;
+      padding-right: 34px;
     }
 
-    .crest {
-      width: 34px;
-      height: 34px;
-      border: 1px solid var(--gold-watch);
-      display: grid;
-      place-items: center;
-      font-family: 'Cinzel', serif;
-      font-size: 1rem;
-      color: var(--gold-watch);
-      transform: rotate(45deg);
-    }
-
-    .crest span {
-      transform: rotate(-45deg);
-    }
-
-    .brand-name {
-      font-family: 'Cinzel', serif;
+    .brand-word {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
       font-size: 1.35rem;
-      letter-spacing: 0.28em;
+      letter-spacing: 0.14em;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .brand-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.56rem;
+      letter-spacing: 0.34em;
+      color: var(--text-secondary);
+      margin-top: 4px;
       text-transform: uppercase;
     }
 
-    nav {
+    .brand-icon {
+      position: absolute;
+      top: -8px;
+      right: 0;
+      width: 28px;
+      height: 28px;
+    }
+
+    .header-right {
       display: flex;
-      gap: 2.4rem;
       align-items: center;
+      gap: 2rem;
     }
 
-    nav a {
-      color: var(--paper-muted);
-      text-decoration: none;
-      font-size: 0.72rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      transition: color 0.3s ease;
-    }
-
-    nav a:hover {
-      color: var(--gold-bright);
-    }
-
-    .btn-gold {
-      padding: 0.8rem 1.9rem;
-      border: 1px solid var(--gold-watch);
-      color: var(--gold-bright);
-      text-decoration: none;
+    .sys-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-size: 0.7rem;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      background: rgba(197, 160, 89, 0.06);
-      transition: all 0.4s ease;
-      cursor: pointer;
+      color: var(--text-secondary);
+      letter-spacing: 0.12em;
     }
 
-    .btn-gold:hover {
-      background: var(--gold-watch);
-      color: var(--velvet-dark);
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      background-color: var(--mint);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--mint);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .btn-tech {
+      padding: 0.7rem 1.5rem;
+      background: transparent;
+      border: 1px solid var(--border-mint);
+      color: var(--mint);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-tech:hover {
+      background: var(--mint);
+      color: var(--bg-void);
+      box-shadow: 0 0 25px var(--mint-glow);
       font-weight: 500;
+    }
+
+    /* Main Container */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 8.5rem 6% 5rem;
     }
 
     /* Hero */
     .hero {
-      min-height: 100vh;
-      padding: 9rem 8% 5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      position: relative;
+      padding: 3.5rem 0 5rem;
+      border-bottom: 1px solid var(--border-grid);
     }
 
-    .hero-frame {
-      max-width: 980px;
-      padding: 4.5rem 3.5rem;
-      border: 1px solid var(--border-gold);
-      position: relative;
-      background: linear-gradient(180deg, rgba(13, 41, 31, 0.55) 0%, rgba(6, 20, 15, 0.75) 100%);
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
-    }
-
-    /* Внутренняя двойная рамка как на банкноте / часовом сертификате */
-    .hero-frame::before {
-      content: "";
-      position: absolute;
-      inset: 8px;
-      border: 1px solid rgba(197, 160, 89, 0.16);
-      pointer-events: none;
-    }
-
-    .emblem-top {
-      font-family: 'Cinzel', serif;
-      color: var(--gold-watch);
-      font-size: 1.4rem;
-      letter-spacing: 0.4em;
-      margin-bottom: 1rem;
+    .tag-line {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: var(--mint);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      padding: 0.35rem 0.8rem;
+      border: 1px solid rgba(40, 215, 155, 0.25);
+      background: rgba(40, 215, 155, 0.05);
     }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 4.6vw, 4.1rem);
-      line-height: 1.18;
+      font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+      font-weight: 700;
+      line-height: 1.08;
+      text-transform: uppercase;
+      max-width: 880px;
       margin-bottom: 1.6rem;
-      color: var(--paper-cream);
-      text-transform: uppercase;
     }
 
-    .hero-sub {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: clamp(1.25rem, 2.1vw, 1.65rem);
-      color: var(--gold-bright);
-      max-width: 680px;
-      margin: 0 auto 2.6rem;
-      line-height: 1.5;
+    .hero h1 span {
+      color: var(--mint);
     }
 
-    .hero-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
-      margin-top: 3.5rem;
-      padding-top: 2.5rem;
-      border-top: 1px solid var(--border-gold);
+    .hero p {
+      max-width: 560px;
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
     }
 
-    .metric-val {
-      font-family: 'Cinzel', serif;
-      font-size: 1.6rem;
-      color: var(--gold-watch);
-      display: block;
-    }
-
-    .metric-lbl {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: var(--paper-muted);
-    }
-
-    /* Sections */
-    section {
-      padding: 6.5rem 8%;
-      max-width: 1320px;
-      margin: 0 auto;
-    }
-
-    .gold-rule {
-      height: 1px;
-      background: linear-gradient(to right, transparent, var(--gold-watch), transparent);
-      opacity: 0.35;
-      margin: 0 8%;
-    }
-
-    /* Manifesto */
-    .manifesto {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 4.5rem;
+    .hero-actions {
+      display: flex;
       align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
     }
 
-    .manifesto h2 {
-      font-size: clamp(1.9rem, 3.2vw, 2.8rem);
-      line-height: 1.25;
+    .btn-solid {
+      padding: 0.95rem 2.2rem;
+      background: var(--text-primary);
+      color: var(--bg-void);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--text-primary);
+      transition: all 0.25s ease;
+      cursor: pointer;
     }
 
-    .manifesto-body p {
-      color: var(--paper-muted);
-      font-size: 0.95rem;
-      margin-bottom: 1.4rem;
+    .btn-solid:hover {
+      background: var(--mint);
+      border-color: var(--mint);
+      box-shadow: 0 0 30px var(--mint-glow);
     }
 
-    .manifesto-quote {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.55rem;
-      color: var(--paper-cream);
-      border-left: 2px solid var(--gold-watch);
-      padding-left: 1.5rem;
-      margin: 2rem 0 1.2rem;
-    }
-
-    /* Pillars / Directions */
-    .section-title {
-      text-align: center;
-      margin-bottom: 4rem;
-    }
-
-    .section-title h2 {
-      font-size: clamp(1.9rem, 3.2vw, 2.8rem);
-      text-transform: uppercase;
-    }
-
-    .pillars {
+    /* Telemetry Strip */
+    .telemetry {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
+      border-bottom: 1px solid var(--border-grid);
     }
 
-    .pillar-card {
-      background: var(--velvet-card);
-      border: 1px solid var(--border-gold);
-      padding: 2.8rem 2.2rem;
+    .tele-item {
+      padding: 2rem 1.5rem;
+      border-right: 1px solid var(--border-grid);
+    }
+
+    .tele-item:last-child {
+      border-right: none;
+    }
+
+    .tele-code {
+      font-size: 0.68rem;
+      color: var(--mint);
+      letter-spacing: 0.16em;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .tele-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .tele-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    /* Core Modules */
+    .modules {
+      padding: 5rem 0;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 2.2rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: var(--border-grid);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .module-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-grid);
+      padding: 2.2rem 1.8rem;
       position: relative;
-      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      transition: all 0.3s ease;
     }
 
-    .pillar-card::after {
+    .module-card::before {
       content: "";
       position: absolute;
-      inset: 6px;
-      border: 1px solid rgba(197, 160, 89, 0.12);
-      pointer-events: none;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--mint);
+      transition: width 0.35s ease;
     }
 
-    .pillar-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      border-color: var(--gold-bright);
+    .module-card:hover {
+      background: var(--bg-panel-hover);
+      border-color: rgba(40, 215, 155, 0.3);
+      transform: translateY(-4px);
     }
 
-    .roman {
-      font-family: 'Cinzel', serif;
-      font-size: 1.1rem;
-      color: var(--gold-watch);
-      letter-spacing: 0.25em;
-      margin-bottom: 1.5rem;
+    .module-card:hover::before {
+      width: 100%;
+    }
+
+    .mod-id {
+      font-size: 0.72rem;
+      color: var(--mint);
+      margin-bottom: 1.2rem;
       display: block;
     }
 
-    .pillar-card h3 {
+    .module-card h3 {
       font-size: 1.35rem;
-      margin-bottom: 1rem;
-      color: var(--paper-cream);
+      margin-bottom: 0.8rem;
       text-transform: uppercase;
     }
 
-    .pillar-card p {
+    .module-card p {
       font-size: 0.88rem;
-      color: var(--paper-muted);
+      color: var(--text-secondary);
     }
 
-    /* Private Desk / Contact */
-    .desk-box {
-      max-width: 820px;
-      margin: 0 auto;
-      background: var(--velvet-card);
-      border: 1px solid var(--border-gold);
-      padding: 4rem 3.5rem;
-      text-align: center;
+    /* Terminal / Contact */
+    .terminal {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-grid);
+      padding: 3.2rem;
       position: relative;
     }
 
-    .desk-box::before {
-      content: "";
-      position: absolute;
-      inset: 8px;
-      border: 1px solid rgba(197, 160, 89, 0.15);
-      pointer-events: none;
+    .terminal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border-grid);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
     }
 
-    .desk-box h2 {
-      font-size: clamp(1.8rem, 3vw, 2.5rem);
+    .terminal h2 {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
       text-transform: uppercase;
-      margin-bottom: 1rem;
+      margin-bottom: 0.6rem;
     }
 
-    .desk-box p {
-      color: var(--paper-muted);
+    .terminal-sub {
+      color: var(--text-secondary);
       font-size: 0.9rem;
-      max-width: 540px;
-      margin: 0 auto 2.8rem;
+      margin-bottom: 2rem;
     }
 
     form {
-      display: flex;
-      flex-direction: column;
-      gap: 1.4rem;
-      position: relative;
-      z-index: 2;
+      display: grid;
+      gap: 1.2rem;
+      max-width: 640px;
     }
 
     .row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1.4rem;
+      gap: 1.2rem;
     }
 
-    input, select, textarea {
+    input, textarea {
       width: 100%;
-      background: rgba(6, 20, 15, 0.65);
-      border: 1px solid var(--border-gold);
-      padding: 1rem 1.2rem;
-      color: var(--paper-cream);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.85rem;
+      background: var(--bg-void);
+      border: 1px solid var(--border-grid);
+      padding: 0.95rem 1.1rem;
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
       outline: none;
-      transition: border-color 0.3s ease;
+      transition: border-color 0.25s ease;
     }
 
     input::placeholder, textarea::placeholder {
-      color: var(--paper-muted);
+      color: #53606e;
     }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--gold-bright);
+    input:focus, textarea:focus {
+      border-color: var(--mint);
     }
 
-    select option {
-      background: var(--velvet-dark);
-      color: var(--paper-cream);
-    }
-
-    .status-msg {
-      color: var(--gold-bright);
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.15rem;
-      min-height: 1.5rem;
+    .status-line {
+      font-size: 0.8rem;
+      color: var(--mint);
+      min-height: 1.2rem;
     }
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--border-gold);
-      padding: 2.8rem 8%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 2.5rem 6%;
+      border-top: 1px solid var(--border-grid);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--paper-muted);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.14em;
     }
 
-    @media (max-width: 900px) {
-      .manifesto, .pillars, .hero-metrics, .row-2 {
+    @media (max-width: 820px) {
+      .telemetry, .grid-3, .row-2 {
         grid-template-columns: 1fr;
       }
-      .hero-frame, .desk-box {
-        padding: 3rem 1.6rem;
-      }
-      nav a:not(.btn-gold) {
-        display: none;
-      }
-      footer {
-        flex-direction: column;
-        gap: 1rem;
-        text-align: center;
-      }
-    }
-  </style>
-</head>
-<body>
+.tele-item {
+border-right: none;
+border-bottom: 1px solid var(--border-grid);
+padding: 1.4rem 0;
+}
+.sys-status {
+display: none;
+}
+.terminal {
+padding: 2rem 1.4rem;
+}
+footer {
+flex-direction: column;
+gap: 0.8rem;
+text-align: center;
+}
+}
 
-  <header>
-    <a href="#" class="brand">
-      <div class="crest"><span>M</span></div>
-      <span class="brand-name">Morlovsky</span>
-    </a>
-    <nav>
-      <a href="#manifesto">Принципы</a>
-      <a href="#strategy">Стратегии</a>
-      <a href="#private-desk" class="btn-gold">Private Desk</a>
-    </nav>
-  </header>
 
-  <section class="hero">
-    <div class="hero-frame">
-      <div class="emblem-top">&diams; M &diams;</div>
-      <span class="kicker">Private Capital &bull; Sovereign Strategy</span>
-      <h1>Капитал любит тишину, расчёт и время</h1>
-      <p class="hero-sub">«Вы не просто владеете активами — вы выстраиваете наследие, которое сохраняет вес сквозь поколения»</p>
-      <a href="#private-desk" class="btn-gold">Запросить аудиенцию</a>
+MORLOVSKY
+Capital & Ventures
+VENTURE DESK // ACTIVE
 
-      <div class="hero-metrics">
-        <div>
-          <span class="metric-val">100%</span>
-          <span class="metric-lbl">Конфиденциальность сделок</span>
-        </div>
-        <div>
-          <span class="metric-val">Bespoke</span>
-          <span class="metric-lbl">Индивидуальная архитектура портфеля</span>
-        </div>
-        <div>
-          <span class="metric-val">24 / 7</span>
-          <span class="metric-lbl">Прямой доступ к управляющему</span>
-        </div>
-      </div>
-    </div>
-  </section>
+Connect_
 
-  <div class="gold-rule"></div>
+// NEXT-GEN CAPITAL & DEEP TECH
+Инвестиции в технологии, меняющие масштаб
+Венчурный капитал, алгоритмическое управление ликвидностью и прямой вход в высокотехнологичные активы.
+Инициировать диалог
+Векторы // 03
+[01 // FOCUS]
+AI & FinTech
+Приоритет масштабируемым технологиям
 
-  <section id="manifesto">
-    <div class="manifesto">
-      <div>
-        <span class="kicker">Философия дома Morlovsky</span>
-        <h2>Точность швейцарского механизма в управлении капиталом</h2>
-      </div>
-      <div class="manifesto-body">
-        <p>Настоящее богатство не терпит суеты и рыночного шума. Подход MORLOVSKY строится на фундаментальном отборе активов, жёстком риск-менеджменте и доступе к закрытым инвестиционным раундам.</p>
-        <blockquote class="manifesto-quote">
-          «Сохранить капитал сложнее, чем приумножить. Мы создаём систему, где работает и первое, и второе».
-        </blockquote>
-        <p>Работа ведётся исключительно в формате личного партнёрства с ограниченным числом резидентов.</p>
-      </div>
-    </div>
-  </section>
 
-  <div class="gold-rule"></div>
+[02 // EXECUTION]
+Direct Entry
+Прямые сделки без лишних прослоек
 
-  <section id="strategy">
-    <div class="section-title">
-      <span class="kicker">Инвестиционный контур</span>
-      <h2>Направления работы</h2>
-    </div>
-    <div class="pillars">
-      <div class="pillar-card">
-        <span class="roman">I &bull; CAPITAL</span>
-        <h3>Управление ликвидностью</h3>
-        <p>Формирование защищённых валютных и фондовых портфелей с фокусом на сохранность тела капитала и прогнозируемую доходность.</p>
-      </div>
-      <div class="pillar-card">
-        <span class="roman">II &bull; REAL ASSETS</span>
-        <h3>Твёрдые активы и сделки</h3>
-        <p>Вход в закрытые девелоперские проекты, коммерческую недвижимость и долевое участие в проверенном бизнесе.</p>
-      </div>
-      <div class="pillar-card">
-        <span class="roman">III &bull; ADVISORY</span>
-        <h3>Персональный Family Office</h3>
-        <p>Структурирование активов, сопровождение крупных транзакций и стратегический консалтинг для собственников.</p>
-      </div>
-    </div>
-  </section>
 
-  <div class="gold-rule"></div>
+[03 // ACCESS]
+Private Pool
+Закрытый контур для партнёров
+// CORE INFRASTRUCTURE
 
-  <section id="private-desk">
-    <div class="desk-box">
-      <span class="kicker">Закрытый приём</span>
-      <h2>Личный кабинет управляющего</h2>
-      <p>Укажите контактные данные и ориентир по задаче. Персональный ассистент согласует время закрытого звонка или очной встречи.</p>
 
-      <form id="wealthForm">
-        <div class="row-2">
-          <input type="text" placeholder="Имя и фамилия" required />
-          <input type="text" placeholder="Telegram или прямой номер" required />
-        </div>
-        <select required>
-          <option value="" disabled selected>Интересующее направление</option>
-          <option value="portfolio">Индивидуальный инвестиционный портфель</option>
-          <option value="deals">Закрытые сделки и реальные активы</option>
-          <option value="consulting">Стратегический консалтинг / Family Office</option>
-        </select>
-        <textarea rows="3" placeholder="Комментарий (необязательно)"></textarea>
-        <button type="submit" class="btn-gold">Передать обращение</button>
-        <div class="status-msg" id="statusMsg"></div>
-      </form>
-    </div>
-  </section>
+SYS.01
+Venture Capital
+Ранний вход в технологические стартапы, ИИ-инфраструктуру и прорывные цифровые продукты.
+SYS.02
+Capital Allocation
+Системное управление капиталом с опорой на математические модели и жёсткий контроль риска.
+SYS.03
+Strategic Scaling
+Упаковка, ресурсная поддержка и вывод перспективных проектов на глобальные рынки.
+SECURE_CHANNEL // MORLOVSKY.VC
+STATUS: READY
 
-  <footer>
-    <span>&copy; 2026 MORLOVSKY PRIVATE HOUSE</span>
-    <span>GENEVA &bull; DUBAI &bull; MOSCOW</span>
-  </footer>
+Запрос на партнёрство
+Оставьте контакт или питч — разберём задачу напрямую.
+Отправить сигнал
 
-  <script>
-    document.getElementById('wealthForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      document.getElementById('statusMsg').textContent =
-        'Обращение зафиксировано. С вами свяжутся по закрытому каналу.';
-      this.reset();
-    });
-  </script>
-</body>
-</html>
+
+
+© 2026 MORLOVSKY CAPITAL & VENTURES
+ALL SYSTEMS OPERATIONAL
+document.getElementById('techForm').addEventListener('submit', function(e) {
+e.preventDefault();
+document.getElementById('statusLine').textContent = '> [OK] Сигнал передан. Свяжемся по указанному каналу.';
+this.reset();
+});
