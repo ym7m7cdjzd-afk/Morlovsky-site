@@ -3,434 +3,924 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MORLOVSKY — Capital & Ventures</title>
+  <title>MORLOVSKY — Capital & Ventures | Nordic Deep Tech</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg-glacier: #f3f6f8;
-      --bg-surface: #ffffff;
-      --bg-mist: #e8eef2;
-      --slate-dark: #0d131a;
-      --slate-muted: #5a6978;
-      --mint: #28d79b;
-      --fjord-accent: #149e6f;
-      --mint-tint: rgba(40, 215, 155, 0.12);
-      --border-ice: rgba(13, 19, 26, 0.09);
-      --border-fjord: rgba(20, 158, 111, 0.35);
+      --bg-snow: #f4f7f7;
+      --bg-glass: rgba(255, 255, 255, 0.78);
+      --bg-card: rgba(255, 255, 255, 0.9);
+      --pine-dark: #0e1f1a;
+      --pine-mid: #1d352e;
+      --pine-muted: #536862;
+      --mint: #1db580;
+      --mint-bright: #28d79b;
+      --mint-soft: rgba(29, 181, 128, 0.12);
+      --border-ice: rgba(14, 31, 26, 0.09);
+      --border-mint: rgba(29, 181, 128, 0.38);
+      --shadow-soft: 0 16px 40px rgba(14, 31, 26, 0.05);
+      --shadow-hover: 0 24px 55px rgba(14, 31, 26, 0.1);
     }
+
     * { margin: 0; padding: 0; box-sizing: border-box; }
+
     html {
       scroll-behavior: smooth;
-      background-color: var(--bg-glacier);
-      color: var(--slate-dark);
+      background-color: var(--bg-snow);
+      color: var(--pine-dark);
       font-family: 'Inter', sans-serif;
     }
+
     body {
-      background-color: var(--bg-glacier);
-      background-image:
-        linear-gradient(rgba(13, 19, 26, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(13, 19, 26, 0.035) 1px, transparent 1px);
-      background-size: 56px 56px;
-      line-height: 1.6;
+      background-color: var(--bg-snow);
+      line-height: 1.65;
       overflow-x: hidden;
+      position: relative;
     }
-    /* Мягкое горное сияние сверху */
-    body::before {
-      content: "";
+
+    /* Скандинавские горы с хвоей и лёгким параллаксом */
+    .mountain-canvas {
       position: fixed;
-      top: -15%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 1100px;
-      height: 550px;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(40, 215, 155, 0.07) 45%, transparent 75%);
-      pointer-events: none;
+      inset: -30px;
       z-index: 0;
+      background-image:
+        linear-gradient(180deg, rgba(244, 247, 247, 0.65) 0%, rgba(244, 247, 247, 0.85) 50%, rgba(244, 247, 247, 0.97) 100%),
+        url('https://unsplash.com');
+      background-size: cover;
+      background-position: center 30%;
+      transition: transform 0.2s ease-out;
+      pointer-events: none;
     }
+
+    /* Тонкая инженерная сетка поверх гор */
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(14, 31, 26, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14, 31, 26, 0.028) 1px, transparent 1px);
+      background-size: 64px 64px;
+      pointer-events: none;
+    }
+
     .mono { font-family: 'JetBrains Mono', monospace; }
-    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.025em; }
+    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.025em; }
+
+    /* Прогресс-бар прокрутки сверху */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--mint), var(--mint-bright));
+      z-index: 200;
+      transition: width 0.1s linear;
+    }
+
+    /* Навигация */
     header {
       position: fixed;
       top: 0;
       width: 100%;
-      padding: 1.2rem 6%;
+      padding: 1rem 5%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      z-index: 100;
-      background: rgba(243, 246, 248, 0.82);
-      backdrop-filter: blur(14px);
+      z-index: 150;
+      background: rgba(244, 247, 247, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border-ice);
     }
-    .brand-lockup {
+
+    .brand {
       display: inline-flex;
-      flex-direction: column;
+      align-items: center;
+      gap: 14px;
       text-decoration: none;
-      position: relative;
-      padding-right: 34px;
+      color: var(--pine-dark);
     }
+
+    .brand-emblem {
+      width: 42px;
+      height: 42px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .brand:hover .brand-emblem { transform: rotate(90deg); }
+
     .brand-word {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: 1.35rem;
-      letter-spacing: 0.14em;
-      color: var(--slate-dark);
-      line-height: 1;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.16em;
+      line-height: 1.05;
+      display: block;
     }
+
     .brand-sub {
       font-size: 0.56rem;
-      letter-spacing: 0.34em;
-      color: var(--slate-muted);
-      margin-top: 4px;
+      letter-spacing: 0.32em;
+      color: var(--pine-muted);
+      margin-top: 3px;
       text-transform: uppercase;
+      font-weight: 600;
+      display: block;
     }
-    .brand-icon {
-      position: absolute;
-      top: -8px;
-      right: 0;
-      width: 28px;
-      height: 28px;
+
+    nav { display: flex; gap: 2rem; align-items: center; }
+    nav a {
+      text-decoration: none;
+      color: var(--pine-muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      transition: color 0.25s ease;
     }
-    .header-right { display: flex; align-items: center; gap: 2rem; }
-    .sys-status {
+    nav a:hover { color: var(--mint); }
+    .header-right { display: flex; align-items: center; gap: 1.4rem; }
+
+    .live-pill {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.7rem;
-      color: var(--slate-muted);
-      letter-spacing: 0.12em;
+      padding: 0.42rem 0.85rem;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border-ice);
+      border-radius: 99px;
+      font-size: 0.68rem;
+      color: var(--pine-dark);
     }
+
     .pulse-dot {
       width: 7px;
       height: 7px;
       background-color: var(--mint);
       border-radius: 50%;
-      box-shadow: 0 0 8px rgba(40, 215, 155, 0.7);
+      box-shadow: 0 0 10px var(--mint);
       animation: pulse 2s infinite;
     }
+
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
+      50% { opacity: 0.4; transform: scale(0.8); }
     }
-    .btn-tech {
-      padding: 0.7rem 1.5rem;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-ice);
-      color: var(--slate-dark);
+
+    .btn-primary {
+      padding: 0.85rem 1.85rem;
+      background: var(--pine-dark);
+      color: #ffffff;
+      border-radius: 8px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.75rem;
-      letter-spacing: 0.14em;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--pine-dark);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: var(--mint);
+      border-color: var(--mint);
+      box-shadow: 0 12px 28px rgba(29, 181, 128, 0.26);
+      transform: translateY(-1px);
+    }
+
+    .btn-glass {
+      padding: 0.85rem 1.7rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-ice);
+      border-radius: 8px;
+      color: var(--pine-dark);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
       transition: all 0.25s ease;
     }
-    .btn-tech:hover {
-      border-color: var(--fjord-accent);
-      color: var(--fjord-accent);
-      box-shadow: 0 8px 20px rgba(13, 19, 26, 0.06);
+
+    .btn-glass:hover {
+      border-color: var(--mint);
+      color: var(--mint);
+      box-shadow: var(--shadow-soft);
     }
+
+    /* Бегущая строка телеметрии */
+    .ticker-wrap {
+      position: relative;
+      z-index: 10;
+      margin-top: 74px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-ice);
+      overflow: hidden;
+      padding: 0.65rem 0;
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 3rem;
+      width: max-content;
+      animation: ticker 32s linear infinite;
+      font-size: 0.72rem;
+      color: var(--pine-muted);
+    }
+
+    .ticker-track span b { color: var(--pine-dark); font-weight: 600; }
+    .ticker-track span i { color: var(--mint); font-style: normal; font-weight: 600; }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
     main {
       position: relative;
       z-index: 1;
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 8.5rem 6% 5rem;
+      padding: 3.5rem 5% 6rem;
     }
+
+    /* Hero */
     .hero {
-      padding: 3.5rem 0 5rem;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+      padding: 2.5rem 0 4.5rem;
+    }
+
+    .badge-nordic {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.4rem 0.95rem;
+      border-radius: 99px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-mint);
+      color: var(--mint);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4.8vw, 4rem);
+      font-weight: 800;
+      line-height: 1.08;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero h1 span { color: var(--mint); }
+
+    .hero p {
+      color: var(--pine-muted);
+      font-size: 1.05rem;
+      max-width: 540px;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* Интерактивная карточка-радар справа в Hero */
+    .radar-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border-ice);
+      border-radius: 16px;
+      padding: 1.8rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .radar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--pine-muted);
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
       border-bottom: 1px solid var(--border-ice);
     }
-    .tag-line {
-      display: inline-block;
-      font-size: 0.72rem;
-      color: var(--fjord-accent);
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
-      padding: 0.38rem 0.85rem;
-      border: 1px solid var(--border-fjord);
-      background: var(--mint-tint);
-      font-weight: 500;
+
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      height: 130px;
+      padding: 1rem 0.5rem;
+      background: rgba(244, 247, 247, 0.7);
+      border-radius: 10px;
+      margin-bottom: 1.2rem;
     }
-    .hero h1 {
-      font-size: clamp(2.4rem, 5.4vw, 4.3rem);
-      font-weight: 700;
-      line-height: 1.08;
-      text-transform: uppercase;
-      max-width: 880px;
-      margin-bottom: 1.6rem;
-      color: var(--slate-dark);
-    }
-    .hero h1 span { color: var(--fjord-accent); }
-    .hero p {
-      max-width: 560px;
-      color: var(--slate-muted);
-      font-size: 1.04rem;
-      margin-bottom: 2.5rem;
-      font-weight: 400;
-    }
-    .hero-actions { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
-    .btn-solid {
-      padding: 0.95rem 2.2rem;
-      background: var(--slate-dark);
-      color: #ffffff;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      text-decoration: none;
-      border: 1px solid var(--slate-dark);
-      transition: all 0.25s ease;
+
+    .bar {
+      flex: 1;
+      background: linear-gradient(180deg, var(--mint) 0%, rgba(29, 181, 128, 0.25) 100%);
+      border-radius: 4px 4px 0 0;
+      transition: height 0.6s ease, filter 0.3s ease;
+      position: relative;
       cursor: pointer;
     }
-    .btn-solid:hover {
-      background: var(--fjord-accent);
-      border-color: var(--fjord-accent);
-      box-shadow: 0 12px 28px rgba(20, 158, 111, 0.22);
-    }
-    .telemetry {
+
+    .bar:hover { filter: brightness(1.12); }
+
+    .radar-stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: rgba(255, 255, 255, 0.65);
-      border-bottom: 1px solid var(--border-ice);
-      border-left: 1px solid var(--border-ice);
-      border-right: 1px solid var(--border-ice);
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
     }
-    .tele-item {
-      padding: 2rem 1.8rem;
-      border-right: 1px solid var(--border-ice);
+
+    .r-stat {
+      background: #ffffff;
+      padding: 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-ice);
     }
-    .tele-item:last-child { border-right: none; }
-    .tele-code {
-      font-size: 0.68rem;
-      color: var(--fjord-accent);
-      letter-spacing: 0.16em;
-      display: block;
-      margin-bottom: 0.4rem;
-      font-weight: 500;
-    }
-    .tele-val {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.6rem;
-      font-weight: 600;
-      color: var(--slate-dark);
-    }
-    .tele-desc { font-size: 0.84rem; color: var(--slate-muted); margin-top: 0.25rem; }
-    .modules { padding: 5rem 0; }
-    .section-label {
-      font-size: 0.72rem;
-      color: var(--slate-muted);
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      margin-bottom: 2.2rem;
+
+    .r-stat small { display: block; font-size: 0.68rem; color: var(--pine-muted); }
+    .r-stat strong { font-size: 1.25rem; color: var(--pine-dark); font-family: 'Plus Jakarta Sans', sans-serif; }
+    /* Общие заголовки секций */
+    .sec-head {
+      margin-bottom: 2.5rem;
       display: flex;
-      align-items: center;
-      gap: 12px;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
     }
-    .section-label::after {
-      content: "";
-      height: 1px;
-      flex: 1;
-      background: var(--border-ice);
+
+    .sec-kicker {
+      font-size: 0.72rem;
+      color: var(--mint);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.5rem;
     }
+
+    .sec-head h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+    }
+
+    /* Секция 3 направлений */
+    .section-block { padding: 4rem 0; }
+
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.5rem;
     }
-    .module-card {
-      background: var(--bg-surface);
+
+    .card-glass {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--border-ice);
-      padding: 2.3rem 1.9rem;
-      position: relative;
-      box-shadow: 0 10px 30px rgba(13, 19, 26, 0.03);
+      border-radius: 14px;
+      padding: 2.2rem;
+      box-shadow: var(--shadow-soft);
       transition: all 0.3s ease;
-    }
-    .module-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 0;
-      height: 3px;
-      background: var(--mint);
-      transition: width 0.35s ease;
-    }
-    .module-card:hover {
-      border-color: var(--border-fjord);
-      transform: translateY(-4px);
-      box-shadow: 0 18px 40px rgba(13, 19, 26, 0.07);
-    }
-    .module-card:hover::before { width: 100%; }
-    .mod-id { font-size: 0.72rem; color: var(--fjord-accent); margin-bottom: 1.2rem; display: block; font-weight: 500; }
-    .module-card h3 { font-size: 1.35rem; margin-bottom: 0.8rem; text-transform: uppercase; color: var(--slate-dark); }
-    .module-card p { font-size: 0.88rem; color: var(--slate-muted); }
-    .terminal {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-ice);
-      padding: 3.2rem;
       position: relative;
-      box-shadow: 0 20px 50px rgba(13, 19, 26, 0.04);
+      overflow: hidden;
     }
-    .terminal-top {
+
+    .card-glass:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-mint);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .pill-num {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      background: var(--mint-soft);
+      color: var(--mint);
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-bottom: 1.1rem;
+    }
+
+    .card-glass h3 { font-size: 1.3rem; margin-bottom: 0.7rem; }
+    .card-glass p { font-size: 0.9rem; color: var(--pine-muted); }
+
+    /* Интерактивный симулятор / калькулятор капитала */
+    .calc-panel {
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border-ice);
+      border-radius: 16px;
+      padding: 2.8rem;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .slider-group { margin-bottom: 1.8rem; }
+    .slider-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      padding-bottom: 1.5rem;
-      margin-bottom: 2rem;
-      border-bottom: 1px solid var(--border-ice);
-      font-size: 0.72rem;
-      color: var(--slate-muted);
-    }
-    .terminal h2 {
-      font-size: clamp(1.7rem, 3vw, 2.3rem);
-      text-transform: uppercase;
       margin-bottom: 0.6rem;
-      color: var(--slate-dark);
+      font-size: 0.88rem;
+      font-weight: 500;
     }
-    .terminal-sub { color: var(--slate-muted); font-size: 0.92rem; margin-bottom: 2rem; }
-    form { display: grid; gap: 1.2rem; max-width: 640px; }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
-    input, textarea {
+    .slider-top span:last-child { color: var(--mint); font-weight: 700; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
       width: 100%;
-      background: var(--bg-glacier);
+      height: 6px;
+      background: #dfe7e5;
+      border-radius: 99px;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--mint);
+      cursor: pointer;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 10px rgba(29, 181, 128, 0.5);
+    }
+
+    .strategy-tabs {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+    }
+
+    .s-tab {
+      flex: 1;
+      padding: 0.7rem;
       border: 1px solid var(--border-ice);
+      background: var(--bg-snow);
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .s-tab.active {
+      background: var(--pine-dark);
+      color: #ffffff;
+      border-color: var(--pine-dark);
+    }
+
+    .calc-result {
+      background: linear-gradient(145deg, #0e1f1a 0%, #17332b 100%);
+      color: #ffffff;
+      padding: 2.4rem;
+      border-radius: 14px;
+      position: relative;
+    }
+
+    .calc-result small { color: #9db5ae; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .calc-total {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      color: var(--mint-bright);
+      margin: 0.5rem 0 1.4rem;
+    }
+
+    .calc-breakdown {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: #cfe0db;
+    }
+
+    /* Фильтр портфеля и проектов */
+    .filter-bar { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .f-btn {
+      padding: 0.55rem 1.1rem;
+      border-radius: 99px;
+      border: 1px solid var(--border-ice);
+      background: var(--bg-card);
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .f-btn.active, .f-btn:hover {
+      background: var(--mint);
+      color: #ffffff;
+      border-color: var(--mint);
+    }
+
+    .deal-tag {
+      font-size: 0.68rem;
+      color: var(--pine-muted);
+      border: 1px solid var(--border-ice);
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 0.8rem;
+    }
+
+    .deal-metric {
+      margin-top: 1.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-ice);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Терминал связи */
+    .terminal-box {
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border-ice);
+      border-radius: 16px;
+      padding: 3rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-top: 1.8rem;
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      background: var(--bg-snow);
+      border: 1px solid var(--border-ice);
+      border-radius: 8px;
       padding: 0.95rem 1.1rem;
-      color: var(--slate-dark);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--pine-dark);
       outline: none;
       transition: all 0.25s ease;
     }
-    input::placeholder, textarea::placeholder { color: #8c9aa8; }
-    input:focus, textarea:focus {
-      border-color: var(--fjord-accent);
+
+    input[type="text"]:focus, select:focus, textarea:focus {
+      border-color: var(--mint);
       background: #ffffff;
+      box-shadow: 0 0 0 3px var(--mint-soft);
     }
-    .status-line { font-size: 0.8rem; color: var(--fjord-accent); min-height: 1.2rem; font-weight: 500; }
+
+    .full-col { grid-column: 1 / -1; }
+
     footer {
-      max-width: 1140px;
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 2.5rem 6%;
+      padding: 2.5rem 5%;
       border-top: 1px solid var(--border-ice);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.72rem;
-      color: var(--slate-muted);
-      letter-spacing: 0.14em;
+      font-size: 0.75rem;
+      color: var(--pine-muted);
     }
-    @media (max-width: 820px) {
-      .telemetry, .grid-3, .row-2 { grid-template-columns: 1fr; }
-      .tele-item { border-right: none; border-bottom: 1px solid var(--border-ice); padding: 1.4rem; }
-      .sys-status { display: none; }
-      .terminal { padding: 2rem 1.4rem; }
+
+    @media (max-width: 900px) {
+      .hero, .calc-panel, .grid-3, .form-grid { grid-template-columns: 1fr; }
+      nav { display: none; }
+      .terminal-box, .calc-panel { padding: 1.8rem; }
       footer { flex-direction: column; gap: 0.8rem; text-align: center; }
     }
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="mountain-canvas" id="mountainBg"></div>
+  <div class="grid-overlay"></div>
+
   <header>
-    <a href="#" class="brand-lockup">
-      <span class="brand-word">MORLOVSKY</span>
-      <span class="brand-sub">Capital &amp; Ventures</span>
-      <svg class="brand-icon" viewBox="0 0 36 36" fill="none">
-        <path d="M18 4L6 16H18V4Z" stroke="#0d131a" stroke-width="2.4" stroke-linejoin="round"/>
-        <path d="M18 32L30 20H18V32Z" stroke="#0d131a" stroke-width="2.4" stroke-linejoin="round"/>
-        <circle cx="18" cy="18" r="3.4" fill="#28d79b"/>
+    <a href="#" class="brand">
+      <!-- Новый ювелирный скандинавский знак MORLOVSKY -->
+      <svg class="brand-emblem" viewBox="0 0 48 48" fill="none" xmlns="http://w3.org">
+        <circle cx="24" cy="24" r="22" stroke="#0e1f1a" stroke-width="1.3" stroke-opacity="0.18"/>
+        <circle cx="24" cy="24" r="16.5" stroke="#1db580" stroke-width="1" stroke-dasharray="3 3"/>
+        <path d="M13 30L20.5 18L26.5 26L35 15" stroke="#0e1f1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="35" cy="15" r="3.5" fill="#1db580"/>
+        <circle cx="20.5" cy="18" r="2" fill="#0e1f1a"/>
       </svg>
-    </a>
-    <div class="header-right">
-      <div class="sys-status mono">
-        <span class="pulse-dot"></span>
-        <span>MORLOVSKY.COM // ONLINE</span>
+      <div>
+        <span class="brand-word">MORLOVSKY</span>
+        <span class="brand-sub">Capital &amp; Ventures</span>
       </div>
-      <a href="#connect" class="btn-tech">Connect_</a>
+    </a>
+
+    <nav>
+      <a href="#vectors">Направления</a>
+      <a href="#simulator">Модель роста</a>
+      <a href="#portfolio">Портфель</a>
+      <a href="#desk">Контакт</a>
+    </nav>
+
+    <div class="header-right">
+      <div class="live-pill mono">
+        <span class="pulse-dot"></span>
+        <span>MORLOVSKY.COM</span>
+      </div>
+      <a href="#desk" class="btn-primary">Connect_</a>
     </div>
   </header>
 
+  <!-- Живая бегущая лента телеметрии -->
+  <div class="ticker-wrap mono">
+    <div class="ticker-track">
+      <span>AI INFRASTRUCTURE <b>+34.8%</b> <i>▲</i></span>
+      <span>NORDIC CLEAN TECH <b>+21.4%</b> <i>▲</i></span>
+      <span>ALGORITHMIC LIQUIDITY <b>99.98% UPTIME</b> <i>●</i></span>
+      <span>DIRECT VENTURE POOL <b>ACTIVE</b> <i>▲</i></span>
+      <span>FINTECH &amp; WEB3 CORE <b>+28.2%</b> <i>▲</i></span>
+      <span>AI INFRASTRUCTURE <b>+34.8%</b> <i>▲</i></span>
+      <span>NORDIC CLEAN TECH <b>+21.4%</b> <i>▲</i></span>
+      <span>ALGORITHMIC LIQUIDITY <b>99.98% UPTIME</b> <i>●</i></span>
+      <span>DIRECT VENTURE POOL <b>ACTIVE</b> <i>▲</i></span>
+      <span>FINTECH &amp; WEB3 CORE <b>+28.2%</b> <i>▲</i></span>
+    </div>
+  </div>
+
   <main>
+    <!-- Главный экран -->
     <section class="hero">
-      <span class="tag-line mono">// NEXT-GEN CAPITAL &amp; DEEP TECH</span>
-      <h1>Инвестиции в технологии, <span>меняющие масштаб</span></h1>
-      <p>Венчурный капитал, алгоритмическое управление ликвидностью и прямой вход в высокотехнологичные активы.</p>
-      <div class="hero-actions">
-        <a href="#connect" class="btn-solid">Инициировать диалог</a>
-        <a href="#modules" class="btn-tech">Векторы // 03</a>
+      <div>
+        <span class="badge-nordic mono">NORDIC CLARITY // DEEP TECH CAPITAL</span>
+        <h1>Инвестиции в технологии <span>нового масштаба</span></h1>
+        <p>Сочетаем скандинавскую выдержку, математический анализ рисков и прямой доступ к прорывным технологическим активам.</p>
+        <div class="hero-btns">
+          <a href="#desk" class="btn-primary">Инициировать диалог</a>
+          <a href="#simulator" class="btn-glass">Симулятор капитала</a>
+        </div>
+      </div>
+
+      <!-- Интерактивный виджет динамики -->
+      <div class="radar-card">
+        <div class="radar-head mono">
+          <span>PORTFOLIO TELEMETRY</span>
+          <span style="color: var(--mint); font-weight: 600;">● LIVE</span>
+        </div>
+        <div class="chart-bars" id="chartBars">
+          <div class="bar" style="height: 38%;" title="Q1: +12%"></div>
+          <div class="bar" style="height: 52%;" title="Q2: +18%"></div>
+          <div class="bar" style="height: 47%;" title="Q3: +15%"></div>
+          <div class="bar" style="height: 68%;" title="Q4: +24%"></div>
+          <div class="bar" style="height: 81%;" title="Q1: +31%"></div>
+          <div class="bar" style="height: 95%;" title="Q2: +38%"></div>
+        </div>
+        <div class="radar-stats">
+          <div class="r-stat">
+            <small class="mono">ФОКУС СЕКТОРОВ</small>
+            <strong>AI &amp; FinTech</strong>
+          </div>
+          <div class="r-stat">
+            <small class="mono">ФОРМАТ ВХОДА</small>
+            <strong>Direct Pool</strong>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="telemetry">
-      <div class="tele-item">
-        <span class="tele-code mono">[01 // FOCUS]</span>
-        <div class="tele-val">AI &amp; FinTech</div>
-        <div class="tele-desc">Приоритет масштабируемым технологиям</div>
+    <!-- 3 ключевых вектора -->
+    <section id="vectors" class="section-block">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker mono">// 01. CORE ARCHITECTURE</span>
+          <h2>Инвестиционные векторы</h2>
+        </div>
       </div>
-      <div class="tele-item">
-        <span class="tele-code mono">[02 // EXECUTION]</span>
-        <div class="tele-val">Direct Entry</div>
-        <div class="tele-desc">Прямые сделки без лишних прослоек</div>
-      </div>
-      <div class="tele-item">
-        <span class="tele-code mono">[03 // ACCESS]</span>
-        <div class="tele-val">Private Pool</div>
-        <div class="tele-desc">Закрытый контур для партнёров</div>
-      </div>
-    </section>
-
-    <section id="modules" class="modules">
-      <div class="section-label mono">// CORE INFRASTRUCTURE</div>
       <div class="grid-3">
-        <div class="module-card">
-          <span class="mod-id mono">SYS.01</span>
-          <h3>Venture Capital</h3>
-          <p>Ранний вход в технологические стартапы, ИИ-инфраструктуру и прорывные цифровые продукты.</p>
+        <div class="card-glass">
+          <span class="pill-num mono">SYS.01 // VENTURES</span>
+          <h3>Венчурный капитал</h3>
+          <p>Ранний вход в технологические стартапы, ИИ-инфраструктуру и масштабируемые B2B-платформы.</p>
         </div>
-        <div class="module-card">
-          <span class="mod-id mono">SYS.02</span>
-          <h3>Capital Allocation</h3>
-          <p>Системное управление капиталом с опорой на математические модели и жёсткий контроль риска.</p>
+        <div class="card-glass">
+          <span class="pill-num mono">SYS.02 // QUANT</span>
+          <h3>Алгоритмика и ликвидность</h3>
+          <p>Управление капиталом на базе количественных моделей с жёстким контролем просадки и волатильности.</p>
         </div>
-        <div class="module-card">
-          <span class="mod-id mono">SYS.03</span>
-          <h3>Strategic Scaling</h3>
-          <p>Упаковка, ресурсная поддержка и вывод перспективных проектов на глобальные рынки.</p>
+        <div class="card-glass">
+          <span class="pill-num mono">SYS.03 // SCALING</span>
+          <h3>Стратегический рост</h3>
+          <p>Ресурсная поддержка, технологическая упаковка и вывод сильных проектов на международные рынки.</p>
         </div>
       </div>
     </section>
 
-    <section id="connect" class="terminal">
-      <div class="terminal-top mono">
-        <span>SECURE_CHANNEL // MORLOVSKY.COM</span>
-        <span style="color: var(--fjord-accent); font-weight: 500;">STATUS: READY</span>
-      </div>
-      <h2>Запрос на партнёрство</h2>
-      <p class="terminal-sub">Оставьте контакт или питч — разберём задачу напрямую.</p>
-      <form id="techForm">
-        <div class="row-2">
-          <input type="text" placeholder="Имя / Компания" required />
-          <input type="text" placeholder="Telegram (@username) или Email" required />
+    <!-- Интерактивный калькулятор -->
+    <section id="simulator" class="section-block">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker mono">// 02. CAPITAL SIMULATOR</span>
+          <h2>Модель сложного роста</h2>
         </div>
-        <textarea rows="3" placeholder="Кратко: проект, запрос или объём капитала"></textarea>
-        <button type="submit" class="btn-solid" style="justify-self: start;">Отправить сигнал</button>
-        <div class="status-line mono" id="statusLine"></div>
-      </form>
+      </div>
+
+      <div class="calc-panel">
+        <div>
+          <div class="slider-group">
+            <div class="slider-top">
+              <span>Стартовый капитал</span>
+              <span class="mono" id="amountLabel">$50,000</span>
+            </div>
+            <input type="range" id="amountRange" min="10000" max="500000" step="5000" value="50000" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-top">
+              <span>Горизонт инвестирования</span>
+              <span class="mono" id="yearsLabel">3 года</span>
+            </div>
+            <input type="range" id="yearsRange" min="1" max="10" step="1" value="3" />
+          </div>
+
+          <div>
+            <span style="font-size: 0.85rem; font-weight: 500;">Профиль стратегии</span>
+            <div class="strategy-tabs" id="strategyTabs">
+              <div class="s-tab" data-rate="0.16">Conservative (16%)</div>
+              <div class="s-tab active" data-rate="0.26">Balanced Tech (26%)</div>
+              <div class="s-tab" data-rate="0.38">Venture Alpha (38%)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <small class="mono">Прогнозный капитал</small>
+          <div class="calc-total" id="totalOutput">$100,018</div>
+          <div class="calc-breakdown mono">
+            <span>Чистый прирост:</span>
+            <span style="color: var(--mint-bright);" id="profitOutput">+$50,018</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Портфель и кейсы с фильтром -->
+    <section id="portfolio" class="section-block">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker mono">// 03. ACTIVE ALLOCATIONS</span>
+          <h2>Фокусные направления</h2>
+        </div>
+        <div class="filter-bar" id="filterBar">
+          <button class="f-btn active" data-filter="all">Все сектора</button>
+          <button class="f-btn" data-filter="ai">AI &amp; Data</button>
+          <button class="f-btn" data-filter="fintech">FinTech</button>
+          <button class="f-btn" data-filter="green">Clean Tech</button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="portfolioGrid">
+        <div class="card-glass deal-card" data-cat="ai">
+          <span class="deal-tag mono">AI INFRASTRUCTURE</span>
+          <h3>Neural Compute Grid</h3>
+          <p>Распределённые вычислительные кластеры для обучения и инференса корпоративных языковых моделей.</p>
+          <div class="deal-metric mono">
+            <span>СТАДИЯ: SERIES A</span>
+            <span style="color: var(--mint);">TARGET: 3.4x</span>
+          </div>
+        </div>
+
+        <div class="card-glass deal-card" data-cat="fintech">
+          <span class="deal-tag mono">FINTECH &amp; LIQUIDITY</span>
+          <h3>Nordic Quant Engine</h3>
+          <p>Институциональный протокол автоматической балансировки ликвидности и трансграничных расчётов.</p>
+          <div class="deal-metric mono">
+            <span>СТАДИЯ: GROWTH</span>
+            <span style="color: var(--mint);">TARGET: 2.8x</span>
+          </div>
+        </div>
+
+        <div class="card-glass deal-card" data-cat="green">
+          <span class="deal-tag mono">CLEAN ENERGY</span>
+          <h3>Fjord Grid Storage</h3>
+          <p>Интеллектуальные системы накопления энергии и управления нагрузкой для дата-центров Северной Европы.</p>
+          <div class="deal-metric mono">
+            <span>СТАДИЯ: SEED+</span>
+            <span style="color: var(--mint);">TARGET: 4.1x</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Терминал связи -->
+    <section id="desk" class="section-block">
+      <div class="terminal-box">
+        <div class="sec-head" style="margin-bottom: 1rem;">
+          <div>
+            <span class="sec-kicker mono">// 04. DIRECT TERMINAL</span>
+            <h2>Запрос на партнёрство</h2>
+          </div>
+          <span class="mono" style="font-size: 0.75rem; color: var(--mint); font-weight: 600;">● ENCRYPTED CHANNEL</span>
+        </div>
+        <p style="color: var(--pine-muted); font-size: 0.94rem;">Укажите контакт и формат взаимодействия — ответим напрямую без посредников.</p>
+
+        <form id="deskForm" class="form-grid">
+          <input type="text" placeholder="Ваше имя или компания" required />
+          <input type="text" placeholder="Telegram (@username) или Email" required />
+          <select class="full-col">
+            <option value="invest">Частные инвестиции и размещение капитала</option>
+            <option value="startup">Привлечение инвестиций в технологический проект</option>
+            <option value="partner">Стратегическое партнёрство</option>
+          </select>
+          <textarea rows="3" class="full-col" placeholder="Кратко опишите задачу или прикрепите ссылку на презентацию..."></textarea>
+          <div class="full-col" style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+            <button type="submit" class="btn-primary">Отправить сигнал</button>
+            <span class="mono" id="formStatus" style="font-size: 0.8rem; color: var(--mint); font-weight: 500;"></span>
+          </div>
+        </form>
+      </div>
     </section>
   </main>
 
   <footer class="mono">
     <span>&copy; 2026 MORLOVSKY CAPITAL &amp; VENTURES</span>
-    <span>ALL SYSTEMS OPERATIONAL</span>
+    <span>MORLOVSKY.COM // NORDIC TECH ARCHITECTURE</span>
   </footer>
 
   <script>
-    document.getElementById('techForm').addEventListener('submit', function(e) {
+    // 1. Прогресс-бар прокрутки и лёгкий параллакс гор
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? (scrolled / maxScroll) * 100 : 0;
+      document.getElementById('scrollProgress').style.width = pct + '%';
+      document.getElementById('mountainBg').style.transform = `translateY(${scrolled * 0.08}px) scale(1.04)`;
+    });
+
+    // 2. Интерактивный калькулятор сложного процента
+    const amountRange = document.getElementById('amountRange');
+    const yearsRange = document.getElementById('yearsRange');
+    const amountLabel = document.getElementById('amountLabel');
+    const yearsLabel = document.getElementById('yearsLabel');
+    const totalOutput = document.getElementById('totalOutput');
+    const profitOutput = document.getElementById('profitOutput');
+    let currentRate = 0.26;
+
+    function updateCalc() {
+      const principal = parseFloat(amountRange.value);
+      const years = parseInt(yearsRange.value, 10);
+      const total = Math.round(principal * Math.pow(1 + currentRate, years));
+      const profit = total - principal;
+
+      amountLabel.textContent = '$' + principal.toLocaleString('en-US');
+      yearsLabel.textContent = years + (years === 1 ? ' год' : years < 5 ? ' года' : ' лет');
+      totalOutput.textContent = '$' + total.toLocaleString('en-US');
+      profitOutput.textContent = '+$' + profit.toLocaleString('en-US');
+    }
+
+    amountRange.addEventListener('input', updateCalc);
+    yearsRange.addEventListener('input', updateCalc);
+
+    document.querySelectorAll('.s-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.s-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentRate = parseFloat(tab.dataset.rate);
+        updateCalc();
+      });
+    });
+
+    // 3. Фильтрация карточек портфеля
+    document.querySelectorAll('.f-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.deal-card').forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.cat === filter) ? 'block' : 'none';
+        });
+      });
+    });
+
+    // 4. Отправка формы
+    document.getElementById('deskForm').addEventListener('submit', function(e) {
       e.preventDefault();
-      document.getElementById('statusLine').textContent = '> [OK] Сигнал передан. Свяжемся по указанному каналу.';
+      document.getElementById('formStatus').textContent = '> [OK] Сигнал принят системой. Свяжемся в ближайшее время.';
       this.reset();
     });
   </script>
