@@ -19,20 +19,13 @@
       --border-grid: rgba(255, 255, 255, 0.08);
       --border-mint: rgba(40, 215, 155, 0.45);
     }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     html {
       scroll-behavior: smooth;
       background-color: var(--bg-void);
       color: var(--text-primary);
       font-family: 'Inter', sans-serif;
     }
-
     body {
       background-color: var(--bg-void);
       background-image:
@@ -42,8 +35,6 @@
       line-height: 1.6;
       overflow-x: hidden;
     }
-
-    /* Верхнее радиальное свечение */
     body::before {
       content: "";
       position: fixed;
@@ -56,17 +47,8 @@
       pointer-events: none;
       z-index: 0;
     }
-
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    h1, h2, h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      letter-spacing: -0.02em;
-    }
-
-    /* Header */
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
     header {
       position: fixed;
       top: 0;
@@ -80,7 +62,6 @@
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-grid);
     }
-
     .brand-lockup {
       display: inline-flex;
       flex-direction: column;
@@ -88,7 +69,6 @@
       position: relative;
       padding-right: 34px;
     }
-
     .brand-word {
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
@@ -97,16 +77,13 @@
       color: var(--text-primary);
       line-height: 1;
     }
-
     .brand-sub {
-      font-family: 'Inter', sans-serif;
       font-size: 0.56rem;
       letter-spacing: 0.34em;
       color: var(--text-secondary);
       margin-top: 4px;
       text-transform: uppercase;
     }
-
     .brand-icon {
       position: absolute;
       top: -8px;
@@ -114,13 +91,7 @@
       width: 28px;
       height: 28px;
     }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-    }
-
+    .header-right { display: flex; align-items: center; gap: 2rem; }
     .sys-status {
       display: flex;
       align-items: center;
@@ -129,7 +100,6 @@
       color: var(--text-secondary);
       letter-spacing: 0.12em;
     }
-
     .pulse-dot {
       width: 7px;
       height: 7px;
@@ -138,12 +108,10 @@
       box-shadow: 0 0 10px var(--mint);
       animation: pulse 2s infinite;
     }
-
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.4; transform: scale(0.85); }
     }
-
     .btn-tech {
       padding: 0.7rem 1.5rem;
       background: transparent;
@@ -157,15 +125,12 @@
       cursor: pointer;
       transition: all 0.25s ease;
     }
-
     .btn-tech:hover {
       background: var(--mint);
       color: var(--bg-void);
       box-shadow: 0 0 25px var(--mint-glow);
       font-weight: 500;
     }
-
-    /* Main Container */
     main {
       position: relative;
       z-index: 1;
@@ -173,13 +138,10 @@
       margin: 0 auto;
       padding: 8.5rem 6% 5rem;
     }
-
-    /* Hero */
     .hero {
       padding: 3.5rem 0 5rem;
       border-bottom: 1px solid var(--border-grid);
     }
-
     .tag-line {
       display: inline-block;
       font-size: 0.75rem;
@@ -191,7 +153,6 @@
       border: 1px solid rgba(40, 215, 155, 0.25);
       background: rgba(40, 215, 155, 0.05);
     }
-
     .hero h1 {
       font-size: clamp(2.4rem, 5.4vw, 4.4rem);
       font-weight: 700;
@@ -200,11 +161,7 @@
       max-width: 880px;
       margin-bottom: 1.6rem;
     }
-
-    .hero h1 span {
-      color: var(--mint);
-    }
-
+    .hero h1 span { color: var(--mint); }
     .hero p {
       max-width: 560px;
       color: var(--text-secondary);
@@ -212,14 +169,7 @@
       margin-bottom: 2.5rem;
       font-weight: 300;
     }
-
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-
+    .hero-actions { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
     .btn-solid {
       padding: 0.95rem 2.2rem;
       background: var(--text-primary);
@@ -234,29 +184,21 @@
       transition: all 0.25s ease;
       cursor: pointer;
     }
-
     .btn-solid:hover {
       background: var(--mint);
       border-color: var(--mint);
       box-shadow: 0 0 30px var(--mint-glow);
     }
-
-    /* Telemetry Strip */
     .telemetry {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       border-bottom: 1px solid var(--border-grid);
     }
-
     .tele-item {
       padding: 2rem 1.5rem;
       border-right: 1px solid var(--border-grid);
     }
-
-    .tele-item:last-child {
-      border-right: none;
-    }
-
+    .tele-item:last-child { border-right: none; }
     .tele-code {
       font-size: 0.68rem;
       color: var(--mint);
@@ -264,25 +206,14 @@
       display: block;
       margin-bottom: 0.4rem;
     }
-
     .tele-val {
       font-family: 'Space Grotesk', sans-serif;
       font-size: 1.6rem;
       font-weight: 600;
       color: var(--text-primary);
     }
-
-    .tele-desc {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      margin-top: 0.2rem;
-    }
-
-    /* Core Modules */
-    .modules {
-      padding: 5rem 0;
-    }
-
+    .tele-desc { font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.2rem; }
+    .modules { padding: 5rem 0; }
     .section-label {
       font-size: 0.72rem;
       color: var(--text-secondary);
@@ -293,20 +224,17 @@
       align-items: center;
       gap: 12px;
     }
-
     .section-label::after {
       content: "";
       height: 1px;
       flex: 1;
       background: var(--border-grid);
     }
-
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.5rem;
     }
-
     .module-card {
       background: var(--bg-panel);
       border: 1px solid var(--border-grid);
@@ -314,7 +242,6 @@
       position: relative;
       transition: all 0.3s ease;
     }
-
     .module-card::before {
       content: "";
       position: absolute;
@@ -325,43 +252,21 @@
       background: var(--mint);
       transition: width 0.35s ease;
     }
-
     .module-card:hover {
       background: var(--bg-panel-hover);
       border-color: rgba(40, 215, 155, 0.3);
       transform: translateY(-4px);
     }
-
-    .module-card:hover::before {
-      width: 100%;
-    }
-
-    .mod-id {
-      font-size: 0.72rem;
-      color: var(--mint);
-      margin-bottom: 1.2rem;
-      display: block;
-    }
-
-    .module-card h3 {
-      font-size: 1.35rem;
-      margin-bottom: 0.8rem;
-      text-transform: uppercase;
-    }
-
-    .module-card p {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-    }
-
-    /* Terminal / Contact */
+    .module-card:hover::before { width: 100%; }
+    .mod-id { font-size: 0.72rem; color: var(--mint); margin-bottom: 1.2rem; display: block; }
+    .module-card h3 { font-size: 1.35rem; margin-bottom: 0.8rem; text-transform: uppercase; }
+    .module-card p { font-size: 0.88rem; color: var(--text-secondary); }
     .terminal {
       background: var(--bg-panel);
       border: 1px solid var(--border-grid);
       padding: 3.2rem;
       position: relative;
     }
-
     .terminal-top {
       display: flex;
       justify-content: space-between;
@@ -372,31 +277,14 @@
       font-size: 0.72rem;
       color: var(--text-secondary);
     }
-
     .terminal h2 {
       font-size: clamp(1.7rem, 3vw, 2.3rem);
       text-transform: uppercase;
       margin-bottom: 0.6rem;
     }
-
-    .terminal-sub {
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      margin-bottom: 2rem;
-    }
-
-    form {
-      display: grid;
-      gap: 1.2rem;
-      max-width: 640px;
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.2rem;
-    }
-
+    .terminal-sub { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 2rem; }
+    form { display: grid; gap: 1.2rem; max-width: 640px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
     input, textarea {
       width: 100%;
       background: var(--bg-void);
@@ -408,22 +296,9 @@
       outline: none;
       transition: border-color 0.25s ease;
     }
-
-    input::placeholder, textarea::placeholder {
-      color: #53606e;
-    }
-
-    input:focus, textarea:focus {
-      border-color: var(--mint);
-    }
-
-    .status-line {
-      font-size: 0.8rem;
-      color: var(--mint);
-      min-height: 1.2rem;
-    }
-
-    /* Footer */
+    input::placeholder, textarea::placeholder { color: #53606e; }
+    input:focus, textarea:focus { border-color: var(--mint); }
+    .status-line { font-size: 0.8rem; color: var(--mint); min-height: 1.2rem; }
     footer {
       max-width: 1140px;
       margin: 0 auto;
@@ -436,79 +311,115 @@
       color: var(--text-secondary);
       letter-spacing: 0.14em;
     }
-
     @media (max-width: 820px) {
-      .telemetry, .grid-3, .row-2 {
-        grid-template-columns: 1fr;
-      }
-.tele-item {
-border-right: none;
-border-bottom: 1px solid var(--border-grid);
-padding: 1.4rem 0;
-}
-.sys-status {
-display: none;
-}
-.terminal {
-padding: 2rem 1.4rem;
-}
-footer {
-flex-direction: column;
-gap: 0.8rem;
-text-align: center;
-}
-}
+      .telemetry, .grid-3, .row-2 { grid-template-columns: 1fr; }
+      .tele-item { border-right: none; border-bottom: 1px solid var(--border-grid); padding: 1.4rem 0; }
+      .sys-status { display: none; }
+      .terminal { padding: 2rem 1.4rem; }
+      footer { flex-direction: column; gap: 0.8rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" class="brand-lockup">
+      <span class="brand-word">MORLOVSKY</span>
+      <span class="brand-sub">Capital &amp; Ventures</span>
+      <svg class="brand-icon" viewBox="0 0 36 36" fill="none">
+        <path d="M18 4L6 16H18V4Z" stroke="#f2f5f8" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M18 32L30 20H18V32Z" stroke="#f2f5f8" stroke-width="2.4" stroke-linejoin="round"/>
+        <circle cx="18" cy="18" r="3.4" fill="#28d79b"/>
+      </svg>
+    </a>
+    <div class="header-right">
+      <div class="sys-status mono">
+        <span class="pulse-dot"></span>
+        <span>MORLOVSKY.COM // ONLINE</span>
+      </div>
+      <a href="#connect" class="btn-tech">Connect_</a>
+    </div>
+  </header>
 
+  <main>
+    <section class="hero">
+      <span class="tag-line mono">// NEXT-GEN CAPITAL &amp; DEEP TECH</span>
+      <h1>Инвестиции в технологии, <span>меняющие масштаб</span></h1>
+      <p>Венчурный капитал, алгоритмическое управление ликвидностью и прямой вход в высокотехнологичные активы.</p>
+      <div class="hero-actions">
+        <a href="#connect" class="btn-solid">Инициировать диалог</a>
+        <a href="#modules" class="btn-tech">Векторы // 03</a>
+      </div>
+    </section>
 
-MORLOVSKY
-Capital & Ventures
-VENTURE DESK // ACTIVE
+    <section class="telemetry">
+      <div class="tele-item">
+        <span class="tele-code mono">[01 // FOCUS]</span>
+        <div class="tele-val">AI &amp; FinTech</div>
+        <div class="tele-desc">Приоритет масштабируемым технологиям</div>
+      </div>
+      <div class="tele-item">
+        <span class="tele-code mono">[02 // EXECUTION]</span>
+        <div class="tele-val">Direct Entry</div>
+        <div class="tele-desc">Прямые сделки без лишних прослоек</div>
+      </div>
+      <div class="tele-item">
+        <span class="tele-code mono">[03 // ACCESS]</span>
+        <div class="tele-val">Private Pool</div>
+        <div class="tele-desc">Закрытый контур для партнёров</div>
+      </div>
+    </section>
 
-Connect_
+    <section id="modules" class="modules">
+      <div class="section-label mono">// CORE INFRASTRUCTURE</div>
+      <div class="grid-3">
+        <div class="module-card">
+          <span class="mod-id mono">SYS.01</span>
+          <h3>Venture Capital</h3>
+          <p>Ранний вход в технологические стартапы, ИИ-инфраструктуру и прорывные цифровые продукты.</p>
+        </div>
+        <div class="module-card">
+          <span class="mod-id mono">SYS.02</span>
+          <h3>Capital Allocation</h3>
+          <p>Системное управление капиталом с опорой на математические модели и жёсткий контроль риска.</p>
+        </div>
+        <div class="module-card">
+          <span class="mod-id mono">SYS.03</span>
+          <h3>Strategic Scaling</h3>
+          <p>Упаковка, ресурсная поддержка и вывод перспективных проектов на глобальные рынки.</p>
+        </div>
+      </div>
+    </section>
 
-// NEXT-GEN CAPITAL & DEEP TECH
-Инвестиции в технологии, меняющие масштаб
-Венчурный капитал, алгоритмическое управление ликвидностью и прямой вход в высокотехнологичные активы.
-Инициировать диалог
-Векторы // 03
-[01 // FOCUS]
-AI & FinTech
-Приоритет масштабируемым технологиям
+    <section id="connect" class="terminal">
+      <div class="terminal-top mono">
+        <span>SECURE_CHANNEL // MORLOVSKY.COM</span>
+        <span style="color: var(--mint);">STATUS: READY</span>
+      </div>
+      <h2>Запрос на партнёрство</h2>
+      <p class="terminal-sub">Оставьте контакт или питч — разберём задачу напрямую.</p>
+      <form id="techForm">
+        <div class="row-2">
+          <input type="text" placeholder="Имя / Компания" required />
+          <input type="text" placeholder="Telegram (@username) или Email" required />
+        </div>
+        <textarea rows="3" placeholder="Кратко: проект, запрос или объём капитала"></textarea>
+        <button type="submit" class="btn-solid" style="justify-self: start;">Отправить сигнал</button>
+        <div class="status-line mono" id="statusLine"></div>
+      </form>
+    </section>
+  </main>
 
+  <footer class="mono">
+    <span>&copy; 2026 MORLOVSKY CAPITAL &amp; VENTURES</span>
+    <span>ALL SYSTEMS OPERATIONAL</span>
+  </footer>
 
-[02 // EXECUTION]
-Direct Entry
-Прямые сделки без лишних прослоек
-
-
-[03 // ACCESS]
-Private Pool
-Закрытый контур для партнёров
-// CORE INFRASTRUCTURE
-
-
-SYS.01
-Venture Capital
-Ранний вход в технологические стартапы, ИИ-инфраструктуру и прорывные цифровые продукты.
-SYS.02
-Capital Allocation
-Системное управление капиталом с опорой на математические модели и жёсткий контроль риска.
-SYS.03
-Strategic Scaling
-Упаковка, ресурсная поддержка и вывод перспективных проектов на глобальные рынки.
-SECURE_CHANNEL // MORLOVSKY.VC
-STATUS: READY
-
-Запрос на партнёрство
-Оставьте контакт или питч — разберём задачу напрямую.
-Отправить сигнал
-
-
-
-© 2026 MORLOVSKY CAPITAL & VENTURES
-ALL SYSTEMS OPERATIONAL
-document.getElementById('techForm').addEventListener('submit', function(e) {
-e.preventDefault();
-document.getElementById('statusLine').textContent = '> [OK] Сигнал передан. Свяжемся по указанному каналу.';
-this.reset();
-});
+  <script>
+    document.getElementById('techForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('statusLine').textContent = '> [OK] Сигнал передан. Свяжемся по указанному каналу.';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
