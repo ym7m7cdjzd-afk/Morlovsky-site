@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MORLOVSKY — Capital & Strategic Ventures</title>
+  <meta name="description" content="MORLOVSKY — Private Capital, Strategic Investments & Global Ventures." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F4EFE6'/%3E%3Cpath d='M16 44C23 32 34 21 50 16C46 28 38 37 26 41L16 44Z' fill='%231D1D1F'/%3E%3Cpath d='M16 44L39 24' stroke='%23F4EFE6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4EFE6;
+      --surface: #ECE5D8;
+      --ink: #1D1D1F;
+      --muted: #6E6D68;
+      --border: rgba(29, 29, 31, 0.12);
+      --accent: #1E4D3B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .container { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    header { padding: 28px 0; display: flex; justify-content: space-between; align-items: center; }
+    .brand-mini { font-size: 13px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+    .lang-switch { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; padding: 2px; background: rgba(255, 255, 255, 0.35); }
+    .lang-btn { background: transparent; border: none; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: var(--muted); cursor: pointer; transition: all 0.2s ease; }
+    .lang-btn.active { background: var(--ink); color: var(--bg); }
+    main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 56px 0 80px; }
+    .hero { text-align: center; margin-bottom: 72px; }
+    .feather-wrap { display: inline-flex; justify-content: center; align-items: center; margin-bottom: 18px; }
+    .feather-svg { width: 112px; height: 36px; display: block; }
+    .wordmark { font-size: clamp(32px, 6vw, 54px); font-weight: 500; letter-spacing: 0.26em; text-indent: 0.26em; text-transform: uppercase; color: var(--ink); margin-bottom: 20px; }
+    .tagline { max-width: 580px; margin: 0 auto 36px; font-size: clamp(16px, 2.2vw, 19px); font-weight: 400; color: var(--muted); letter-spacing: -0.01em; }
+    .cta-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 26px; border-radius: 999px; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; text-decoration: none; transition: transform 0.18s ease, background-color 0.18s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background-color: var(--ink); color: var(--bg); }
+    .btn-secondary { background-color: transparent; color: var(--ink); border: 1px solid var(--border); }
+    .btn-secondary:hover { background-color: var(--surface); }
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; border-top: 1px solid var(--border); padding-top: 48px; }
+    .pillar { padding: 24px; border-radius: 16px; background: rgba(255, 255, 255, 0.32); border: 1px solid var(--border); }
+    .pillar-num { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; color: var(--accent); margin-bottom: 12px; display: block; }
+    .pillar h3 { font-size: 17px; font-weight: 500; margin-bottom: 8px; letter-spacing: -0.01em; }
+    .pillar p { font-size: 14px; color: var(--muted); line-height: 1.55; }
+    footer { border-top: 1px solid var(--border); padding: 28px 0; font-size: 13px; color: var(--muted); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .social-links { display: flex; gap: 20px; }
+    .social-links a { color: var(--ink); text-decoration: none; font-weight: 500; opacity: 0.8; }
+    .social-links a:hover { opacity: 1; }
+    @media (max-width: 768px) {
+      .pillars { grid-template-columns: 1fr; }
+      main { padding: 36px 0 56px; }
+      .hero { margin-bottom: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="#" class="brand-mini">MORLOVSKY.COM</a>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btn-ru" onclick="setLang('ru')">RU</button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="feather-wrap" aria-hidden="true">
+          <svg class="feather-svg" viewBox="0 0 160 52" fill="none" xmlns="http://w3.org">
+            <path d="M18 39C38 22 76 11 142 10C125 26 95 36 52 38L18 39Z" fill="#1D1D1F"/>
+            <path d="M18 39C54 27 94 18 134 12" stroke="#F4EFE6" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M76 23L84 14" stroke="#F4EFE6" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M98 19L105 11" stroke="#F4EFE6" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h1 class="wordmark">MORLOVSKY</h1>
+        <p class="tagline" id="tagline">Private capital allocation, strategic real estate development, and global technology ventures.</p>
+        <div class="cta-group">
+          <a href="https://t.me" target="_blank" rel="noopener" class="btn btn-primary" id="cta-primary">Direct Inquiry · Telegram</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="btn btn-secondary">Instagram @MOrlovskiy</a>
+        </div>
+      </section>
+      <section class="pillars">
+        <div class="pillar">
+          <span class="pillar-num">01</span>
+          <h3 id="p1-title">Private Capital</h3>
+          <p id="p1-desc">Disciplined capital deployment into high-conviction assets with asymmetric risk-return profiles.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">02</span>
+          <h3 id="p2-title">Real Estate & Development</h3>
+          <p id="p2-desc">Prime residential and hospitality development projects across high-growth international markets.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">03</span>
+          <h3 id="p3-title">Digital & Tech Ventures</h3>
+          <p id="p3-desc">Early-stage backing and strategic advisory for scalable software and digital infrastructure.</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-inner">
+        <span>© <span id="year"></span> MORLOVSKY. All rights reserved.</span>
+        <div class="social-links">
+          <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://t.me" target="_blank" rel="noopener">Telegram</a>
+          <a href="mailto:orlovskiy.mk@gmail.com">Email</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const copy = {
+      en: {
+        tagline: 'Private capital allocation, strategic real estate development, and global technology ventures.',
+        ctaPrimary: 'Direct Inquiry · Telegram',
+        p1Title: 'Private Capital',
+        p1Desc: 'Disciplined capital deployment into high-conviction assets with asymmetric risk-return profiles.',
+        p2Title: 'Real Estate & Development',
+        p2Desc: 'Prime residential and hospitality development projects across high-growth international markets.',
+        p3Title: 'Digital & Tech Ventures',
+        p3Desc: 'Early-stage backing and strategic advisory for scalable software and digital infrastructure.'
+      },
+      ru: {
+        tagline: 'Управление частным капиталом, стратегический девелопмент и инвестиции в технологические проекты.',
+        ctaPrimary: 'Связаться в Telegram',
+        p1Title: 'Частный капитал',
+        p1Desc: 'Взвешенное распределение капитала в фундаментальные активы с асимметричным потенциалом доходности.',
+        p2Title: 'Недвижимость и девелопмент',
+        p2Desc: 'Премиальные жилые и курортные проекты на быстрорастущих международных рынках.',
+        p3Title: 'Технологии и венчур',
+        p3Desc: 'Инвестиции на ранних стадиях и стратегическая экспертиза для масштабируемых IT-продуктов.'
+      }
+    };
+    function setLang(lang) {
+      const t = copy[lang];
+      document.getElementById('tagline').textContent = t.tagline;
+      document.getElementById('cta-primary').textContent = t.ctaPrimary;
+      document.getElementById('p1-title').textContent = t.p1Title;
+      document.getElementById('p1-desc').textContent = t.p1Desc;
+      document.getElementById('p2-title').textContent = t.p2Title;
+      document.getElementById('p2-desc').textContent = t.p2Desc;
+      document.getElementById('p3-title').textContent = t.p3Title;
+      document.getElementById('p3-desc').textContent = t.p3Desc;
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+    }
+  </script>
+</body>
+</html>
