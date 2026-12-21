@@ -260,10 +260,14 @@
 
     async function loadRates() {
       const list = [];
+      const fxUrl = ['https://', 'open.', 'er-api.com', '/v6/latest/USD'].join('');
+      const cgUrl = ['https://', 'api.', 'coingecko.com', '/api/v3/simple/price?ids=tether,bitcoin&vs_currencies=thb,usd'].join('');
+
       try {
-        const d = await (await fetch('https://er-api.com')).json();
+        const d = await (await fetch(fxUrl)).json();
         if (d && d.rates && d.rates.THB) {
-          usdThb = d.rates.THB; setBudget(activeBudget);
+          usdThb = d.rates.THB;
+          setBudget(activeBudget);
           list.push('USD/THB <b>' + usdThb.toFixed(2) + ' ฿</b>');
           if (d.rates.EUR) list.push('EUR/THB <b>' + (usdThb / d.rates.EUR).toFixed(2) + ' ฿</b>');
           if (d.rates.RUB) {
@@ -272,11 +276,13 @@
           }
         }
       } catch (e) {}
+
       try {
-        const c = await (await fetch('https://coingecko.com')).json();
+        const c = await (await fetch(cgUrl)).json();
         if (c && c.tether && c.tether.thb) list.push('USDT/THB <b>' + c.tether.thb.toFixed(2) + ' ฿</b>');
         if (c && c.bitcoin && c.bitcoin.usd) list.push('BTC/USD <b>$' + c.bitcoin.usd.toLocaleString('en-US') + '</b>');
       } catch (e) {}
+
       if (list.length) {
         const html = list.map(i => '<span style="margin:0 24px;">☀ ' + i + '</span>').join('');
         document.getElementById('ticker').innerHTML = html + html;
