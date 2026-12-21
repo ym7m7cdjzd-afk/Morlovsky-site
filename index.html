@@ -1,251 +1,288 @@
 <!DOCTYPE html>
-<html lang="ru" class="scroll-smooth">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Максим Орловский — Недвижимость на Пхукете</title>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <script src="https://tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
-          colors: { ink: '#14171A', emerald: { DEFAULT: '#10B981', dark: '#059669' } }
-        }
-      }
-    }
-  </script>
   <style>
-    body { background: #F8F9FA; color: #14171A; background-image: radial-gradient(#E2E8F0 1px, transparent 1px); background-size: 26px 26px; }
-    .card { background: rgba(255,255,255,0.96); border: 1px solid #E2E8F0; box-shadow: 0 16px 32px -12px rgba(15,23,42,0.06); }
-    .ticker-wrap { overflow: hidden; white-space: nowrap; }
-    .ticker-track { display: inline-flex; animation: marquee 28s linear infinite; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; }
+    body { background: #F8F9FA; color: #14171A; background-image: radial-gradient(#DCE2E8 1px, transparent 1px); background-size: 24px 24px; line-height: 1.5; }
+    a { text-decoration: none; color: inherit; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    header { position: sticky; top: 0; z-index: 50; background: rgba(248,249,250,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid #E2E8F0; }
+    .nav-wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon { width: 34px; height: 34px; border-radius: 50%; background: #ECFDF5; border: 1px solid #10B981; color: #059669; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; }
+    .brand-title { font-weight: 800; font-size: 14px; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 10px; color: #64748B; letter-spacing: 0.08em; }
+    .nav-links { display: flex; gap: 24px; font-size: 14px; color: #475569; font-weight: 500; }
+    .nav-links a:hover { color: #14171A; }
+    .btn-dark { background: #14171A; color: #fff; padding: 10px 18px; border-radius: 10px; font-size: 12px; font-weight: 600; display: inline-block; transition: 0.2s; border: none; cursor: pointer; }
+    .btn-dark:hover { background: #10B981; }
+    .btn-light { background: #fff; color: #14171A; padding: 10px 18px; border-radius: 10px; font-size: 12px; font-weight: 600; border: 1px solid #CBD5E1; display: inline-block; transition: 0.2s; cursor: pointer; }
+    .btn-light:hover { border-color: #14171A; }
+
+    .ticker-wrap { background: #fff; border-top: 1px solid #E2E8F0; padding: 7px 0; overflow: hidden; white-space: nowrap; }
+    .ticker-track { display: inline-flex; font-size: 11px; color: #475569; animation: marquee 28s linear infinite; }
     .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
     @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    main { max-width: 1040px; margin: 0 auto; padding: 48px 20px 80px; }
+    section { margin-bottom: 72px; }
+    .hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 36px; align-items: center; }
+    .badge { display: inline-block; background: #fff; border: 1px solid #E2E8F0; padding: 5px 12px; border-radius: 6px; font-size: 11px; color: #64748B; margin-bottom: 18px; }
+    .badge span { color: #059669; font-weight: 700; }
+    h1 { font-size: 42px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 18px; }
+    h1 span { color: #10B981; }
+    .lead { font-size: 17px; color: #475569; margin-bottom: 28px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .card { background: #fff; border: 1px solid #E2E8F0; border-radius: 18px; padding: 24px; box-shadow: 0 12px 28px -10px rgba(15,23,42,0.06); }
+    .card-top { display: flex; justify-content: space-between; font-size: 11px; color: #94A3B8; padding-bottom: 14px; border-bottom: 1px solid #F1F5F9; }
+    .status-pill { background: #ECFDF5; color: #059669; padding: 2px 10px; border-radius: 99px; font-weight: 600; }
+    .profile { display: flex; align-items: center; gap: 14px; padding: 20px 0; }
+    .avatar { width: 52px; height: 52px; border-radius: 14px; background: #14171A; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; }
+    .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mini-box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 12px; font-size: 12px; }
+    .mini-label { font-size: 10px; color: #94A3B8; text-transform: uppercase; margin-bottom: 4px; }
+    .mail-row { margin-top: 16px; padding-top: 14px; border-top: 1px solid #F1F5F9; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #64748B; }
+    .copy-btn { background: #ECFDF5; color: #059669; border: none; padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
+
+    .sec-tag { font-size: 11px; font-weight: 700; color: #059669; letter-spacing: 0.05em; margin-bottom: 6px; }
+    h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    h3 { font-size: 17px; font-weight: 700; margin: 8px 0; }
+    .card p { font-size: 14px; color: #475569; }
+
+    .calc-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 22px; }
+    .calc-out { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: center; }
+    .out-box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 14px; padding: 16px; }
+    .out-val { font-size: 22px; font-weight: 800; color: #14171A; margin-top: 4px; }
+    .out-val.green { color: #059669; }
+
+    .cta { background: #14171A; color: #fff; border-radius: 24px; padding: 40px; text-align: center; }
+    .cta p { color: #CBD5E1; max-width: 540px; margin: 12px auto 24px; font-size: 15px; }
+    footer { border-top: 1px solid #E2E8F0; padding-top: 24px; display: flex; justify-content: space-between; font-size: 12px; color: #94A3B8; }
+
+    @media (max-width: 820px) {
+      .hero, .grid-3, .grid-4, .calc-out { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      h1 { font-size: 32px; }
+    }
   </style>
 </head>
-<body class="antialiased">
-
-  <header class="sticky top-0 z-50 bg-[#F8F9FA]/90 backdrop-blur border-b border-slate-200">
-    <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5">
-        <span class="w-8 h-8 rounded-full bg-emerald-50 border border-emerald-500/40 flex items-center justify-center text-emerald-600 font-bold text-xs">MO</span>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">
+        <div class="brand-icon mono">MO</div>
         <div>
-          <div class="font-extrabold text-sm leading-none">MORLOVSKY</div>
-          <div class="font-mono text-[10px] text-slate-400 mt-0.5">PHUKET PROPERTY</div>
+          <div class="brand-title">MORLOVSKY</div>
+          <div class="brand-sub mono">PHUKET PROPERTY</div>
         </div>
       </a>
-      <nav class="hidden md:flex gap-7 text-sm font-medium text-slate-600">
-        <a href="#services" class="hover:text-ink">Услуги</a>
-        <a href="#areas" class="hover:text-ink">Районы</a>
-        <a href="#calc" class="hover:text-ink">Доходность</a>
-        <a href="#contact" class="hover:text-ink">Контакты</a>
+      <nav class="nav-links">
+        <a href="#services">Услуги</a>
+        <a href="#areas">Районы</a>
+        <a href="#calc">Доходность</a>
+        <a href="#contact">Контакты</a>
       </nav>
-      <a href="https://t.me" target="_blank" class="bg-ink hover:bg-emerald-500 text-white px-4 py-2 rounded-lg font-mono text-xs transition-colors">TELEGRAM ↗</a>
+      <a href="https://t.me" target="_blank" class="btn-dark mono">TELEGRAM ↗</a>
     </div>
-    <div class="bg-white border-t border-slate-200/70 py-1.5 ticker-wrap">
-      <div class="ticker-track font-mono text-[11px] text-slate-600" id="ticker">
-        <span class="mx-6">LOADING LIVE THB / USD / RUB RATES...</span>
+    <div class="ticker-wrap">
+      <div class="ticker-track mono" id="ticker">
+        <span style="margin:0 24px;">● PHUKET REAL ESTATE • RENT / BUY / SELL</span>
+        <span style="margin:0 24px;">● THB / USD / USDT / RUB</span>
+        <span style="margin:0 24px;">● PHUKET REAL ESTATE • RENT / BUY / SELL</span>
+        <span style="margin:0 24px;">● THB / USD / USDT / RUB</span>
       </div>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-5 pt-14 pb-20 space-y-20">
-
-    <section class="grid lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-white border border-slate-200 font-mono text-xs text-slate-500 mb-5">
-          <span class="text-emerald-600 font-semibold">PHUKET, THAILAND</span> // RENT • BUY • SELL
-        </div>
-        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
-          Недвижимость на Пхукете: <span class="text-emerald-500">аренда, покупка и продажа</span>
-        </h1>
-        <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed">
-          Максим Орловский. Живу на острове, работаю напрямую с собственниками и застройщиками. Подберу виллу или апартаменты на отпуск, зимовку, для жизни или инвестиций — без наценок и лишней суеты.
-        </p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="https://t.me" target="_blank" class="bg-ink hover:bg-emerald-500 text-white px-6 py-3.5 rounded-xl font-mono text-xs font-semibold uppercase tracking-wider transition-colors">Написать в Telegram →</a>
-          <a href="#services" class="bg-white hover:border-ink text-ink border border-slate-300 px-6 py-3.5 rounded-xl font-mono text-xs font-semibold uppercase tracking-wider transition-colors">Все направления</a>
+  <main>
+    <section class="hero">
+      <div>
+        <div class="badge mono"><span>PHUKET, THAILAND</span> // RENT • BUY • SELL</div>
+        <h1>Недвижимость на Пхукете: <span>аренда, покупка и продажа</span></h1>
+        <p class="lead">Максим Орловский. Живу на острове, работаю напрямую с собственниками и застройщиками. Подберу виллу или апартаменты на отпуск, зимовку, для жизни или инвестиций — без наценок и лишней суеты.</p>
+        <div class="hero-btns">
+          <a href="https://t.me" target="_blank" class="btn-dark mono">Написать в Telegram →</a>
+          <a href="#services" class="btn-light mono">Все направления</a>
         </div>
       </div>
 
-      <div class="lg:col-span-5">
-        <div class="card rounded-2xl p-6">
-          <div class="flex justify-between items-center pb-4 border-b border-slate-100 font-mono text-[11px]">
-            <span class="text-slate-400">DIRECT CONTACT // HKT</span>
-            <span class="text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full font-medium">● НА ОСТРОВЕ</span>
+      <div class="card">
+        <div class="card-top mono">
+          <span>DIRECT CONTACT // HKT</span>
+          <span class="status-pill">● НА ОСТРОВЕ</span>
+        </div>
+        <div class="profile">
+          <div class="avatar">МО</div>
+          <div>
+            <div style="font-weight:700;font-size:18px;">Максим Орловский</div>
+            <div style="font-size:13px;color:#64748B;">Аренда • Покупка • Продажа</div>
+            <div class="mono" style="font-size:12px;color:#059669;margin-top:2px;" id="clock">20:25 GMT+7 (Пхукет)</div>
           </div>
-          <div class="py-5 flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-slate-900 text-white flex items-center justify-center font-extrabold text-lg">МО</div>
-            <div>
-              <div class="font-bold text-lg">Максим Орловский</div>
-              <div class="text-sm text-slate-500">Аренда • Покупка • Продажа</div>
-              <div class="font-mono text-xs text-emerald-600 mt-0.5" id="clock">--:-- GMT+7</div>
-            </div>
+        </div>
+        <div class="mini-grid">
+          <div class="mini-box">
+            <div class="mini-label mono">Оплата</div>
+            <strong>THB / USD / USDT / RUB</strong>
           </div>
-          <div class="grid grid-cols-2 gap-2.5 text-xs">
-            <div class="bg-slate-50 border border-slate-200/70 rounded-xl p-3">
-              <div class="font-mono text-[10px] text-slate-400 uppercase">Оплата</div>
-              <div class="font-bold mt-1">THB / USD / USDT / RUB</div>
-            </div>
-            <div class="bg-slate-50 border border-slate-200/70 rounded-xl p-3">
-              <div class="font-mono text-[10px] text-slate-400 uppercase">Локации</div>
-              <div class="font-bold mt-1">Весь Пхукет</div>
-            </div>
+          <div class="mini-box">
+            <div class="mini-label mono">Локации</div>
+            <strong>Весь Пхукет</strong>
           </div>
-          <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
-            <span class="font-mono text-xs text-slate-500">hello@morlovsky.com</span>
-            <button onclick="copyMail()" id="copyBtn" class="font-mono text-xs font-medium text-emerald-600 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg">Копировать</button>
-          </div>
+        </div>
+        <div class="mail-row">
+          <span class="mono">hello@morlovsky.com</span>
+          <button class="copy-btn mono" id="copyBtn" onclick="copyMail()">Копировать</button>
         </div>
       </div>
     </section>
 
     <section id="services">
-      <div class="font-mono text-xs font-semibold text-emerald-600 uppercase">// 01. SERVICES</div>
-      <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Чем помогу на Пхукете</h2>
-      <div class="grid md:grid-cols-3 gap-5 mt-6">
-        <div class="card rounded-2xl p-6">
-          <div class="font-mono text-xs font-bold text-emerald-600 mb-3">01 // АРЕНДА</div>
-          <h3 class="text-lg font-bold">Краткосрок и долгосрок</h3>
-          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Апартаменты и виллы на отпуск, зимовку или год. Личный осмотр перед бронью, видеообзор вживую и прямой договор с собственником.</p>
+      <div class="sec-tag mono">// 01. SERVICES</div>
+      <h2>Чем помогу на Пхукете</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="sec-tag mono">01 // АРЕНДА</div>
+          <h3>Краткосрок и долгосрок</h3>
+          <p>Апартаменты и виллы на отпуск, зимовку или год. Личный осмотр перед бронью, видеообзор вживую и прямой договор с собственником.</p>
         </div>
-        <div class="card rounded-2xl p-6">
-          <div class="font-mono text-xs font-bold text-emerald-600 mb-3">02 // ПОКУПКА</div>
-          <h3 class="text-lg font-bold">Новостройки и вторичка</h3>
-          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Квартиры и виллы для жизни или сдачи в аренду. Цены напрямую от застройщика (комиссия 0%), рассрочка 0%, проверка Freehold / Leasehold.</p>
+        <div class="card">
+          <div class="sec-tag mono">02 // ПОКУПКА</div>
+          <h3>Новостройки и вторичка</h3>
+          <p>Квартиры и виллы для жизни или сдачи в аренду. Цены напрямую от застройщика (комиссия 0%), рассрочка 0%, проверка Freehold / Leasehold.</p>
         </div>
-        <div class="card rounded-2xl p-6">
-          <div class="font-mono text-xs font-bold text-emerald-600 mb-3">03 // ПРОДАЖА И СДЕЛКА</div>
-          <h3 class="text-lg font-bold">Перепродажа и расчеты</h3>
-          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Помощь собственникам в продаже объектов, переуступка контрактов, сопровождение переводов средств и приемка ключей.</p>
+        <div class="card">
+          <div class="sec-tag mono">03 // ПРОДАЖА И СДЕЛКА</div>
+          <h3>Перепродажа и расчеты</h3>
+          <p>Помощь собственникам в продаже объектов, переуступка контрактов, сопровождение переводов средств и приемка ключей.</p>
         </div>
       </div>
     </section>
+
     <section id="areas">
-      <div class="font-mono text-xs font-semibold text-emerald-600 uppercase">// 02. LOCATIONS</div>
-      <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Основные районы</h2>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
-        <div class="card rounded-xl p-5">
-          <div class="font-mono text-[11px] text-emerald-600 font-semibold">BANG TAO / LAGUNA</div>
-          <div class="font-bold text-base mt-1">Банг Тао и Лагуна</div>
-          <p class="text-xs text-slate-600 mt-2 leading-relaxed">Главный курортный кластер, виллы и кондо бизнес-класса, пляжные клубы.</p>
+      <div class="sec-tag mono">// 02. LOCATIONS</div>
+      <h2>Основные районы</h2>
+      <div class="grid-4">
+        <div class="card">
+          <div class="sec-tag mono">BANG TAO / LAGUNA</div>
+          <h3>Банг Тао и Лагуна</h3>
+          <p>Главный курортный кластер, виллы и кондо бизнес-класса, пляжные клубы.</p>
         </div>
-        <div class="card rounded-xl p-5">
-          <div class="font-mono text-[11px] text-emerald-600 font-semibold">LAYAN / NAI THON</div>
-          <div class="font-bold text-base mt-1">Лаян и Найтон</div>
-          <p class="text-xs text-slate-600 mt-2 leading-relaxed">Приватные бухты, премиальные виллы с видом на море и тихий отдых.</p>
+        <div class="card">
+          <div class="sec-tag mono">LAYAN / NAI THON</div>
+          <h3>Лаян и Найтон</h3>
+          <p>Приватные бухты, премиальные виллы с видом на море и тихий отдых.</p>
         </div>
-        <div class="card rounded-xl p-5">
-          <div class="font-mono text-[11px] text-emerald-600 font-semibold">MAI KHAO</div>
-          <div class="font-bold text-base mt-1">Май Као</div>
-          <p class="text-xs text-slate-600 mt-2 leading-relaxed">11 км пляжа на севере острова, 10 минут до аэропорта, проекты 5★ отелей.</p>
+        <div class="card">
+          <div class="sec-tag mono">MAI KHAO</div>
+          <h3>Май Као</h3>
+          <p>11 км пляжа на севере острова, 10 минут до аэропорта, проекты 5★ отелей.</p>
         </div>
-        <div class="card rounded-xl p-5">
-          <div class="font-mono text-[11px] text-emerald-600 font-semibold">KAMALA / RAWAI</div>
-          <div class="font-bold text-base mt-1">Камала, Сурин, Раваи</div>
-          <p class="text-xs text-slate-600 mt-2 leading-relaxed">Развитая инфраструктура для жизни круглый год и высокий спрос на аренду.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="calc" class="card rounded-2xl p-6 sm:p-8">
-      <div class="font-mono text-xs font-semibold text-emerald-600 uppercase">// 03. RENTAL YIELD (8% NET)</div>
-      <h2 class="text-2xl font-extrabold mt-1">Ориентир по арендному доходу</h2>
-      <p class="text-sm text-slate-500 mt-1">Нажмите на бюджет покупки — расчет по средней чистой ставке 8% годовых:</p>
-      <div class="flex flex-wrap gap-2.5 mt-5">
-        <button onclick="setBudget(120000)" class="px-4 py-2 rounded-lg border border-slate-300 hover:border-emerald-500 font-mono text-xs font-semibold bg-white">$120,000 (Студия / 1BR)</button>
-        <button onclick="setBudget(220000)" class="px-4 py-2 rounded-lg border border-emerald-500 font-mono text-xs font-semibold bg-emerald-50 text-emerald-800">$220,000 (1–2BR у моря)</button>
-        <button onclick="setBudget(450000)" class="px-4 py-2 rounded-lg border border-slate-300 hover:border-emerald-500 font-mono text-xs font-semibold bg-white">$450,000 (Таунхаус / 3BR)</button>
-        <button onclick="setBudget(950000)" class="px-4 py-2 rounded-lg border border-slate-300 hover:border-emerald-500 font-mono text-xs font-semibold bg-white">$950,000 (Вилла с бассейном)</button>
-      </div>
-      <div class="grid grid-cols-3 gap-3 mt-6 text-center">
-        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
-          <div class="font-mono text-[10px] text-slate-400">В ГОД (NET)</div>
-          <div class="text-xl sm:text-2xl font-extrabold text-emerald-600 mt-1" id="yOut">$17,600</div>
-        </div>
-        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
-          <div class="font-mono text-[10px] text-slate-400">В МЕСЯЦ</div>
-          <div class="text-xl sm:text-2xl font-extrabold mt-1" id="mOut">$1,467</div>
-        </div>
-        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
-          <div class="font-mono text-[10px] text-slate-400">БЮДЖЕТ В БАТАХ</div>
-          <div class="text-xl sm:text-2xl font-extrabold mt-1" id="thbOut">~7.5M ฿</div>
+        <div class="card">
+          <div class="sec-tag mono">KAMALA / RAWAI</div>
+          <h3>Камала, Сурин, Раваи</h3>
+          <p>Развитая инфраструктура для жизни круглый год и высокий спрос на аренду.</p>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="card rounded-3xl p-8 sm:p-10 text-center">
-      <div class="font-mono text-xs font-semibold text-emerald-600 uppercase">// 04. DIRECT LINE</div>
-      <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">Напишите задачу — пришлю варианты</h2>
-      <p class="text-slate-600 max-w-lg mx-auto mt-3 text-sm sm:text-base">Укажите даты аренды или бюджет и цель покупки/продажи. Подберу 3–5 проверенных вариантов с реальными ценами, фото и видео.</p>
-      <div class="mt-7 flex flex-wrap justify-center gap-3">
-        <a href="https://t.me" target="_blank" class="bg-ink hover:bg-emerald-500 text-white px-7 py-3.5 rounded-xl font-mono text-xs font-semibold uppercase tracking-wider transition-colors">Написать в Telegram ↗</a>
-        <a href="https://wa.me" target="_blank" class="bg-white hover:border-ink text-ink border border-slate-300 px-7 py-3.5 rounded-xl font-mono text-xs font-semibold uppercase tracking-wider transition-colors">WhatsApp ↗</a>
+    <section id="calc" class="card">
+      <div class="sec-tag mono">// 03. RENTAL YIELD (8% NET)</div>
+      <h2 style="margin-bottom:6px;">Ориентир по арендному доходу</h2>
+      <p>Нажмите на бюджет покупки — расчет по средней чистой ставке 8% годовых:</p>
+      <div class="calc-btns">
+        <button class="btn-light mono" onclick="setBudget(120000)">$120,000 (Студия / 1BR)</button>
+        <button class="btn-light mono" onclick="setBudget(220000)">$220,000 (1–2BR у моря)</button>
+        <button class="btn-light mono" onclick="setBudget(450000)">$450,000 (Таунхаус / 3BR)</button>
+        <button class="btn-light mono" onclick="setBudget(950000)">$950,000 (Вилла с бассейном)</button>
+      </div>
+      <div class="calc-out">
+        <div class="out-box">
+          <div class="mini-label mono">В ГОД (NET)</div>
+          <div class="out-val green" id="yOut">$17,600</div>
+        </div>
+        <div class="out-box">
+          <div class="mini-label mono">В МЕСЯЦ</div>
+          <div class="out-val" id="mOut">$1,467</div>
+        </div>
+        <div class="out-box">
+          <div class="mini-label mono">БЮДЖЕТ В БАТАХ</div>
+          <div class="out-val" id="thbOut">~7.5M ฿</div>
+        </div>
       </div>
     </section>
 
-    <footer class="pt-6 border-t border-slate-200 flex justify-between items-center font-mono text-xs text-slate-400">
+    <section id="contact" class="cta">
+      <div class="sec-tag mono" style="color:#34D399;">// 04. DIRECT LINE</div>
+      <h2 style="color:#fff;margin-bottom:0;">Напишите задачу — пришлю варианты</h2>
+      <p>Укажите даты аренды или бюджет и цель покупки/продажи. Подберу 3–5 проверенных вариантов с реальными ценами, фото и видео.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="https://t.me" target="_blank" style="background:#10B981;color:#052E16;padding:14px 26px;border-radius:12px;font-weight:700;font-size:13px;" class="mono">Написать в Telegram ↗</a>
+        <a href="https://wa.me" target="_blank" style="background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);padding:14px 26px;border-radius:12px;font-weight:600;font-size:13px;" class="mono">WhatsApp ↗</a>
+      </div>
+    </section>
+
+    <footer class="mono">
       <div>© 2026 MORLOVSKY.COM • PHUKET REAL ESTATE</div>
-      <a href="mailto:hello@morlovsky.com" class="hover:text-ink">hello@morlovsky.com</a>
+      <a href="mailto:hello@morlovsky.com">hello@morlovsky.com</a>
     </footer>
   </main>
 
   <script>
-    let usdThb = 34.0;
-    let activeBudget = 220000;
-
+    let usdThb = 34.0, activeBudget = 220000;
     function copyMail() {
       navigator.clipboard.writeText('hello@morlovsky.com');
       const b = document.getElementById('copyBtn');
       b.innerText = 'Готово ✓';
       setTimeout(() => b.innerText = 'Копировать', 2000);
     }
-
     function tickClock() {
       const t = new Date().toLocaleTimeString('ru-RU', { timeZone: 'Asia/Bangkok', hour: '2-digit', minute: '2-digit' });
-      document.getElementById('clock').textContent = `${t} GMT+7 (Пхукет)`;
+      document.getElementById('clock').textContent = t + ' GMT+7 (Пхукет)';
     }
-    tickClock();
-    setInterval(tickClock, 15000);
+    tickClock(); setInterval(tickClock, 15000);
 
     function setBudget(val) {
       activeBudget = val;
-      const yearly = Math.round(val * 0.08);
-      document.getElementById('yOut').textContent = `$${yearly.toLocaleString('en-US')}`;
-      document.getElementById('mOut').textContent = `$${Math.round(yearly / 12).toLocaleString('en-US')}`;
-      document.getElementById('thbOut').textContent = `~${((val * usdThb) / 1e6).toFixed(1)}M ฿`;
+      const y = Math.round(val * 0.08);
+      document.getElementById('yOut').textContent = '$' + y.toLocaleString('en-US');
+      document.getElementById('mOut').textContent = '$' + Math.round(y / 12).toLocaleString('en-US');
+      document.getElementById('thbOut').textContent = '~' + ((val * usdThb) / 1e6).toFixed(1) + 'M ฿';
     }
     setBudget(220000);
 
     async function loadRates() {
       const list = [];
       try {
-        const res = await fetch('https://er-api.com');
-        const d = await res.json();
+        const d = await (await fetch('https://er-api.com')).json();
         if (d && d.rates && d.rates.THB) {
-          usdThb = d.rates.THB;
-          setBudget(activeBudget);
-          list.push(`USD/THB <b class="text-ink">${usdThb.toFixed(2)} ฿</b>`);
-          if (d.rates.EUR) list.push(`EUR/THB <b class="text-ink">${(usdThb / d.rates.EUR).toFixed(2)} ฿</b>`);
+          usdThb = d.rates.THB; setBudget(activeBudget);
+          list.push('USD/THB <b>' + usdThb.toFixed(2) + ' ฿</b>');
+          if (d.rates.EUR) list.push('EUR/THB <b>' + (usdThb / d.rates.EUR).toFixed(2) + ' ฿</b>');
           if (d.rates.RUB) {
-            list.push(`THB/RUB <b class="text-ink">${(d.rates.RUB / usdThb).toFixed(2)} ₽</b>`);
-            list.push(`USD/RUB <b class="text-ink">${d.rates.RUB.toFixed(2)} ₽</b>`);
+            list.push('THB/RUB <b>' + (d.rates.RUB / usdThb).toFixed(2) + ' ₽</b>');
+            list.push('USD/RUB <b>' + d.rates.RUB.toFixed(2) + ' ₽</b>');
           }
         }
       } catch (e) {}
       try {
         const c = await (await fetch('https://coingecko.com')).json();
-        if (c && c.tether && c.tether.thb) list.push(`USDT/THB <b class="text-ink">${c.tether.thb.toFixed(2)} ฿</b>`);
-        if (c && c.bitcoin && c.bitcoin.usd) list.push(`BTC/USD <b class="text-ink">$${c.bitcoin.usd.toLocaleString('en-US')}</b>`);
+        if (c && c.tether && c.tether.thb) list.push('USDT/THB <b>' + c.tether.thb.toFixed(2) + ' ฿</b>');
+        if (c && c.bitcoin && c.bitcoin.usd) list.push('BTC/USD <b>$' + c.bitcoin.usd.toLocaleString('en-US') + '</b>');
       } catch (e) {}
-      if (!list.length) list.push('PHUKET REAL ESTATE • RENT / BUY / SELL');
-      const html = list.map(i => `<span class="mx-6">● ${i}</span>`).join('');
-      document.getElementById('ticker').innerHTML = html + html;
+      if (list.length) {
+        const html = list.map(i => '<span style="margin:0 24px;">● ' + i + '</span>').join('');
+        document.getElementById('ticker').innerHTML = html + html;
+      }
     }
-    loadRates();
-    setInterval(loadRates, 60000);
+    loadRates(); setInterval(loadRates, 60000);
   </script>
 </body>
 </html>
